@@ -1,0 +1,61 @@
+#!/bin/bash
+
+set -e
+
+git status .
+
+echo "running tests  TEXINPUTS=\".:..//:\" ..."
+
+cd ./doc
+
+#
+export TEXINPUTS=".:..//:"
+export TFMFONTS=".:..//:"
+export T1FONTS=".:..//:"
+export ENCFONTS=".:..//:"
+export TEXFONTMAPS=".:..//:"
+
+pdflatex mathnotes
+pdflatex mathnotes
+
+lualatex newtxdoc
+lualatex newtxdoc
+
+pdflatex implementation
+pdflatex implementation
+
+echo "... done"
+
+cd ../..
+
+echo $FILES
+zip -r newtx-ctan.zip \
+newtx/README.md \
+newtx/doc/*.pdf \
+newtx/doc/*.tex \
+newtx/doc/*.txt \
+newtx/afm \
+newtx/enc \
+newtx/map \
+newtx/opentype \
+newtx/tex \
+newtx/tfm \
+newtx/type1 \
+newtx/vf
+
+mv newtx-ctan.zip newtx
+
+
+exit
+
+ctan pdf
+
+    17676  2012-05-06 22:58   newtx/doc/sample-ptmx-crop.pdf
+    19544  2012-05-27 07:49   newtx/doc/sample-ntx-crop.pdf
+   188187  2013-09-09 22:29   newtx/doc/mathnotes.pdf
+    16708  2012-05-06 23:02   newtx/doc/sample-tx-crop.pdf
+   688661  2024-06-22 21:05   newtx/doc/newtxdoc.pdf
+    76404  2014-03-17 21:23   newtx/doc/implementation.pdf
+    18519  2012-05-22 23:06   newtx/doc/sample-libmtp-crop.pdf
+    17530  2012-05-27 07:49   newtx/doc/sample-lib-crop.pdf
+    18157  2012-05-06 22:59   newtx/doc/sample-mtp-crop.pdf
