@@ -12,6 +12,7 @@ cd ./doc
 export TEXINPUTS=".:..//:"
 export TFMFONTS=".:..//:"
 export T1FONTS=".:..//:"
+export VFFONTS=".:..//:"
 export ENCFONTS=".:..//:"
 export TEXFONTMAPS=".:..//:"
 
