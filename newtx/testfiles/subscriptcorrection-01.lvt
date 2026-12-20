@@ -1,7 +1,19 @@
 \documentclass{report}
-  \input{regression-test}
-   \usepackage[subscriptcorrection]{newtx}
-   \usepackage{hyperref}
+\input{regression-test}
+\makeatletter
+% How to do this for xetex?
+\@ifundefined{directlua}{%
+  \pdfmapfile{-newtx.map}%
+  \pdfmapfile{+newtx.map}%
+}{%
+  \directlua{
+    pdf.mapfile("-newtx.map")
+    pdf.mapfile("+newtx.map")
+  }%
+}
+\makeatother
+\usepackage[subscriptcorrection]{newtx}
+\usepackage{hyperref}
 
 % Workaround:
 %   \AddToHook{enddocument/afterlastpage}{\catcode`\_=8\relax}
