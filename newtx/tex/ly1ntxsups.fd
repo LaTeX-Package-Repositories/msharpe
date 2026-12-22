@@ -10,7 +10,7 @@
 \DeclareFontShape{LY1}{ntxsups}{m}{it}{	%italic
      <-> \ntxsups@scaled ntxsups-Italic-ly1%
 }{}
-\DeclareFontShape{LY1}{ntxsups}{b}{n}{	%bold 
+\DeclareFontShape{LY1}{ntxsups}{b}{n}{	%bold
      <-> \ntxsups@scaled ntxsups-Bold-ly1%
 }{}
 \DeclareFontShape{LY1}{ntxsups}{b}{it}{   	%bold italic

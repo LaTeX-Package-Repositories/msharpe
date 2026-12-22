@@ -90,7 +90,7 @@ frak: lucida, esstix, mathpi^^J
 \ifx\mathalfa@scrnr\minusone\else\let\mathscr\relax\fi
 % Check for lucida loaded
 \newif\iflucid@loaded \lucid@loadedfalse
-\expandafter\ifx\csname DeclareLucidaFontShape\endcsname\relax\else\lucid@loadedtrue\fi% 
+\expandafter\ifx\csname DeclareLucidaFontShape\endcsname\relax\else\lucid@loadedtrue\fi%
 % Check for mtpro2 loaded
 %\newif\ifmtp@loaded \mtp@loadedfalse
 \def\mtp@loadedError{\PackageError{mathalpha}{You have already loaded the mtpro2 package. You should not use mathalpha to load additional mtpro2 options.}{}}%
@@ -121,7 +121,7 @@ frak: lucida, esstix, mathpi^^J
   \iflucid@loaded \PackageError{mathalpha}{Do not use lucida as an option to mathalpha after loading a lucida package}{}\fi
 %  \DeclareFontFamily{OMS}{lbm}{\skewchar\font48}
 %  \DeclareFontShape{OMS}{lbm}{m}{n}{<->\mathalfa@bbscaled hlcry}{}
-%  \DeclareFontShape{OMS}{lbm}{b}{n}{<->\mathalfa@bbscaled hlcdy}{}  
+%  \DeclareFontShape{OMS}{lbm}{b}{n}{<->\mathalfa@bbscaled hlcdy}{}
 %  \DeclareMathAlphabet{\mathcal}  {OMS}{lbm}{m}{n}
 %  \SetMathAlphabet{\mathcal}{bold}{OMS}{lbm}{b}{n}
 %  \DeclareMathAlphabet{\mathbfcal} {OMS}{lbm}{b}{n}
@@ -162,7 +162,7 @@ frak: lucida, esstix, mathpi^^J
     <7-9>\mathalfa@bbscaled mt2bbds
     <9->\mathalfa@bbscaled mt2bbdt}{}%
   \DeclareMathAlphabet{\mathbb}{U}{mtbb}{\mathalfa@bbm}{n}
-  \ifmathalfa@bbb\else  
+  \ifmathalfa@bbb\else
     \SetMathAlphabet{\mathbb}{bold}{U}{mtbb}{b}{n}
     \DeclareMathAlphabet{\mathbfbb} {U}{mtbb}{b}{n}
   \fi
@@ -176,7 +176,7 @@ frak: lucida, esstix, mathpi^^J
     <7-9>\mathalfa@bbscaled mt2hrbds
     <9->\mathalfa@bbscaled mt2hrbdt}{}%
   \DeclareMathAlphabet{\mathbb}  {U}{mthrb}{\mathalfa@bbm}{n}
-  \ifmathalfa@bbb\else  
+  \ifmathalfa@bbb\else
     \SetMathAlphabet{\mathbb}{bold}{U}{mthrb}{b}{n}
     \DeclareMathAlphabet{\mathbfbb} {U}{mthrb}{b}{n}
   \fi
@@ -242,7 +242,7 @@ frak: lucida, esstix, mathpi^^J
    \fi
 \or %libus
   \ifmathalfa@bbb\mathalpha@boldError{libus}{bb}\fi
-  \DeclareFontFamily{U}{libusbb}{\skewchar\font=127}% 
+  \DeclareFontFamily{U}{libusbb}{\skewchar\font=127}%
   \DeclareFontShape{U}{libusbb}{m}{n}{
    <-> \mathalfa@bbscaled  libertinust1-mathbb}{}
   \DeclareMathAlphabet{\mathbb}{U}{libusbb}{m}{n}
@@ -260,7 +260,7 @@ frak: lucida, esstix, mathpi^^J
        \usepackage[scaled=\mathalfa@bbrawscaled]{dsserif}
      \fi
   \fi
-%  \DeclareFontFamily{U}{dsserif}{\skewchar\font=45}% 
+%  \DeclareFontFamily{U}{dsserif}{\skewchar\font=45}%
 %  \DeclareFontShape{U}{dsserif}{m}{n}{
 %   <-> \mathalfa@bbscaled  DSSerif}{}
 %  \DeclareFontShape{U}{dsserif}{b}{n}{
@@ -316,13 +316,13 @@ frak: lucida, esstix, mathpi^^J
   \DeclareMathAlphabet{\mathbb}{U}{dsss}{m}{n}
 \or % stixtwo
   \ifmathalfa@bbb\mathalpha@boldError{stixtwo}{bb}\fi
-  \DeclareFontFamily{U}{stixtwobb}{\skewchar\font=45}% 
+  \DeclareFontFamily{U}{stixtwobb}{\skewchar\font=45}%
   \DeclareFontShape{U}{stixtwobb}{m}{n}{
    <-> \mathalfa@bbscaled  stix2-mathbb}{}
   \DeclareFontSubstitution{U}{stixtwobb}{m}{n}
   \ifmathalfa@bbsym
     \DeclareSymbolFont{stixtwobbr}{U}{stixtwobb}{m}{n}
-    %\DeclareMathAlphabet{\mathbb}{U}{stixtwobb}{m}{n}  
+    %\DeclareMathAlphabet{\mathbb}{U}{stixtwobb}{m}{n}
     \DeclareSymbolFontAlphabet{\mathbb}{stixtwobbr}
     \DeclareMathSymbol{\bbGamma}{\mathord}{stixtwobbr}{0}
     \DeclareMathSymbol{\bbPi}{\mathord}{stixtwobbr}{5}
@@ -350,10 +350,10 @@ frak: lucida, esstix, mathpi^^J
     \def\txtbbseven{{\usefont{U}{stixtwobb}{m}{n}7}}
     \def\txtbbeight{{\usefont{U}{stixtwobb}{m}{n}8}}
     \def\txtbbnine{{\usefont{U}{stixtwobb}{m}{n}9}}
-  \fi    
-    
+  \fi
+
 \or % stix
-  \DeclareFontFamily{U}{stixonebb}{\skewchar\font=45}% 
+  \DeclareFontFamily{U}{stixonebb}{\skewchar\font=45}%
   \DeclareFontShape{U}{stixonebb}{m}{n}{
    <-> \mathalfa@bbscaled  stix-mathbb}{}
   \DeclareFontShape{U}{stixonebb}{m}{it}{
@@ -490,7 +490,7 @@ frak: lucida, esstix, mathpi^^J
   \iflucid@loaded \PackageError{mathalpha}{Do not use lucida as an option to mathalpha after loading a lucida package}{}\fi
   \DeclareFontFamily{OMS}{lbm}{\skewchar\font48}
   \DeclareFontShape{OMS}{lbm}{m}{n}{<->\mathalfa@calscaled hlcry}{}
-  \DeclareFontShape{OMS}{lbm}{b}{n}{<->\mathalfa@calscaled hlcdy}{}  
+  \DeclareFontShape{OMS}{lbm}{b}{n}{<->\mathalfa@calscaled hlcdy}{}
   \DeclareMathAlphabet{\mathcal}  {OMS}{lbm}{\mathalfa@calm}{n}
   \ifmathalfa@bcal\else%
     \SetMathAlphabet{\mathcal}{bold}{OMS}{lbm}{b}{n}
@@ -528,8 +528,8 @@ frak: lucida, esstix, mathpi^^J
    \DeclareMathAlphabet{\mathcal}  {U}{mt2ms}{\mathalfa@calm}{it}
    \ifmathalfa@bcal\else%
      \SetMathAlphabet{\mathcal}{bold}{U}{mt2ms}{b}{it}
-     \DeclareMathAlphabet{\mathbfcal} {U}{mt2ms}{b}{it} 
-   \fi 
+     \DeclareMathAlphabet{\mathbfcal} {U}{mt2ms}{b}{it}
+   \fi
 \or % mtc
    \ifmathalfa@bcal\mathalpha@boldError{mtc}{cal}\fi
    \@ifpackageloaded{mtpro2}{\mtp@loadedError}{}
@@ -863,7 +863,7 @@ frak: lucida, esstix, mathpi^^J
   \iflucid@loaded \PackageError{mathalpha}{Do not use lucida as an option to mathalpha after loading a lucida package}{}\fi
   \DeclareFontFamily{OMS}{lbm}{\skewchar\font48}
   \DeclareFontShape{OMS}{lbm}{m}{n}{<->\mathalfa@scrscaled hlcry}{}
-  \DeclareFontShape{OMS}{lbm}{b}{n}{<->\mathalfa@scrscaled hlcdy}{}  
+  \DeclareFontShape{OMS}{lbm}{b}{n}{<->\mathalfa@scrscaled hlcdy}{}
   \DeclareMathAlphabet{\mathscr}  {OMS}{lbm}{\mathalfa@scrm}{n}
   \ifmathalfa@bscr\else%
     \SetMathAlphabet{\mathscr}{bold}{OMS}{lbm}{b}{n}
@@ -901,8 +901,8 @@ frak: lucida, esstix, mathpi^^J
    \DeclareMathAlphabet{\mathscr}  {U}{mt2msc}{\mathalfa@scrm}{it}
    \ifmathalfa@bscr\else%
      \SetMathAlphabet{\mathscr}{bold}{U}{mt2msc}{b}{it}
-     \DeclareMathAlphabet{\mathbfscr} {U}{mt2msc}{b}{it} 
-   \fi 
+     \DeclareMathAlphabet{\mathbfscr} {U}{mt2msc}{b}{it}
+   \fi
 \or % mtc
    \ifmathalfa@bscr\mathalpha@boldError{mtc}{scr}\fi
    \@ifpackageloaded{mtpro2}{\mtp@loadedError}{}
@@ -1139,7 +1139,7 @@ frak: lucida, esstix, mathpi^^J
 %  \iflucid@loaded \PackageError{mathalpha}{Do not use lucida as an option to mathalpha after loading a lucida package}{}\fi
 %  \DeclareFontFamily{OMS}{lbm}{\skewchar\font48}
 %  \DeclareFontShape{OMS}{lbm}{m}{n}{<->\mathalfa@scrscaled hlcry}{}
-%  \DeclareFontShape{OMS}{lbm}{b}{n}{<->\mathalfa@scrscaled hlcdy}{}  
+%  \DeclareFontShape{OMS}{lbm}{b}{n}{<->\mathalfa@scrscaled hlcdy}{}
 %  \DeclareMathAlphabet{\mathscr}  {OMS}{lbm}{m}{n}
 %  \SetMathAlphabet{\mathscr}{bold}{OMS}{lbm}{b}{n}
 %  \DeclareMathAlphabet{\mathbfscr} {OMS}{lbm}{b}{n}
@@ -1171,7 +1171,7 @@ frak: lucida, esstix, mathpi^^J
 %     <9->\mathalfa@scrscaled mt2bmst}{}%
 %   \DeclareMathAlphabet{\mathscr}  {U}{mt2ms}{m}{it}
 %   \SetMathAlphabet{\mathscr}{bold}{U}{mt2ms}{b}{it}
-%   \DeclareMathAlphabet{\mathbfscr} {U}{mt2ms}{b}{it}  
+%   \DeclareMathAlphabet{\mathbfscr} {U}{mt2ms}{b}{it}
 %\or % mtc
 %   \@ifpackageloaded{mtpro2}{\mtp@loadedError}{}
 %   \DeclareFontFamily{U}{mt2msc}{\skewchar\font42}%

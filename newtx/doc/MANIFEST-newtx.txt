@@ -9,4 +9,4 @@ ntxsups-BoldItalic.pfb
 ntxsups-Regular.pfb
 ntxsups-Italic.pfb
 
-from which a number of the newtxtext font metrics, version 1.4, were derived. 
+from which a number of the newtxtext font metrics, version 1.4, were derived.

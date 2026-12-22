@@ -10,7 +10,7 @@
 \DeclareFontShape{OT1}{ntxsups}{m}{it}{	%italic
      <-> \ntxsups@scaled ntxsups-Italic-ot1%
 }{}
-\DeclareFontShape{OT1}{ntxsups}{b}{n}{	%bold 
+\DeclareFontShape{OT1}{ntxsups}{b}{n}{	%bold
      <-> \ntxsups@scaled ntxsups-Bold-ot1%
 }{}
 \DeclareFontShape{OT1}{ntxsups}{b}{it}{   	%bold italic

@@ -10,7 +10,7 @@
 \DeclareFontShape{T1}{ntxinfalt}{m}{it}{	%italic
      <-> \ntx@scaled ntxinfalt-Italic-t1%
 }{}
-\DeclareFontShape{T1}{ntxinfalt}{b}{n}{	%bold 
+\DeclareFontShape{T1}{ntxinfalt}{b}{n}{	%bold
      <-> \ntx@scaled ntxinfalt-Bold-t1%
 }{}
 \DeclareFontShape{T1}{ntxinfalt}{b}{it}{   	%bold italic

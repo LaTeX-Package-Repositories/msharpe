@@ -20,7 +20,7 @@ To contribute to the project contact Pablo Impallari at impallari@gmail.com
 ChangeLog
 
 17 November 2016 (Michael Sharpe) Forked as BaskervilleF, optimized as a traditional
-print font, reducing xheight, increasing ascender height and contrast. 
+print font, reducing xheight, increasing ascender height and contrast.
 Added Bold Italic style
 Added small caps and multiple figure styles, plus LaTeX support files.
 
@@ -35,8 +35,8 @@ Added small caps and multiple figure styles, plus LaTeX support files.
 
 Acknowledgements
 
-If you make modifications be sure to add your name (N), 
-email (E), web-address (if you have one) (W) and 
+If you make modifications be sure to add your name (N),
+email (E), web-address (if you have one) (W) and
 description (D). This list is in alphabetical order.
 
 N: Pablo Impallari

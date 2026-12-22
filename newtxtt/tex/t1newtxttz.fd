@@ -14,7 +14,7 @@
 
 \expandafter\ifx\csname newtxtt@fig\endcsname\relax
     \def\newtxtt@@fig{a}
-\else   
+\else
     \let\newtxtt@@fig\newtxtt@fig
 \fi
 

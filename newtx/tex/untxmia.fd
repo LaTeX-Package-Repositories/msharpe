@@ -50,16 +50,15 @@
           \iftx@stxtwo
             \DeclareFontShape{U}{ntxmia}{m}{it}{
               <-> \ntxmath@scaled ntxstx2mia
-            }{}    
+            }{}
             \DeclareFontShape{U}{ntxmia}{b}{it}{
               <-> \ntxmath@scaled ntxstx2bmia
             }{}
-          
           \else
             \iftx@ebgm
               \DeclareFontShape{U}{ntxmia}{m}{it}{
                 <-> \ntxmath@scaled ntxebgmia
-              }{}    
+              }{}
               \DeclareFontShape{U}{ntxmia}{b}{it}{
                 <-> \ntxmath@scaled ntxebgbmia
               }{}
@@ -67,7 +66,7 @@
               \iftx@ut
                 \DeclareFontShape{U}{ntxmia}{m}{it}{
                   <-> \ntxmath@scaled zutmia
-                }{}    
+                }{}
                 \DeclareFontShape{U}{ntxmia}{b}{it}{
                   <-> \ntxmath@scaled zutbmia
                 }{}
@@ -92,7 +91,7 @@
                   \iftx@noto
                     \DeclareFontShape{U}{ntxmia}{m}{it}{
                      <-> \ntxmath@scaled notomia
-                    }{}    
+                    }{}
                     \DeclareFontShape{U}{ntxmia}{b}{it}{
                       <-> \ntxmath@scaled notobmia
                      }{}
@@ -100,7 +99,7 @@
                      \iftx@notosans
                        \DeclareFontShape{U}{ntxmia}{m}{it}{
                         <-> \ntxmath@scaled notosansmia
-                       }{}    
+                       }{}
                        \DeclareFontShape{U}{ntxmia}{b}{it}{
                         <-> \ntxmath@scaled notosansbmia
                      }{}
@@ -108,7 +107,7 @@
 					   \iftx@gel
                          \DeclareFontShape{U}{ntxmia}{m}{it}{
                         <-> \ntxmath@scaled zgelmia
-                       }{}    
+                       }{}
                          \DeclareFontShape{U}{ntxmia}{b}{it}{
                         <-> \ntxmath@scaled zgelbmia
                      }{}
@@ -116,16 +115,16 @@
 
                         \DeclareFontShape{U}{ntxmia}{m}{it}{
                         <-> \ntxmath@scaled ntxmia
-                      }{}    
+                      }{}
                         \DeclareFontShape{U}{ntxmia}{b}{it}{
                         <-> \ntxmath@scaled ntxbmia
                       }{}
                       \fi
-                    \fi  
+                    \fi
                   \fi
 				\fi
-              \fi  
-            \fi  
+              \fi
+            \fi
           \fi
         \fi
     \fi

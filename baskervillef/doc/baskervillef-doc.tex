@@ -1,7 +1,7 @@
 % !TEX TS-program = pdflatexmk
 % Template file for TeXShop by Michael Sharpe, LPPL
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry} 
+\usepackage[margin=1in]{geometry}
 \usepackage[parfill]{parskip}% Begin paragraphs with an empty line rather than an indent
 \usepackage{graphicx}
 \pdfmapfile{=baskervillef.map}
@@ -29,10 +29,10 @@
 
 \begin{document}
 \maketitle
-John Baskerville (1706--1775), the most original and influential figure in English typographic history, steered the direction of type innovation away from the ``oldstyle'' prevalent during the early to mid eighteenth century toward the ``modern'' style of the later part of that century, and for that reason, his font  is classified as ``transitional''. His work was not accepted happily in England. His competitors suggested that his sharp serifs and high contrast could damage the eyes.\footnote{I take no responsibility for blindness that may  be laid to BaskervilleF. Caveat emptor!} Benjamin Franklin and a number of European type designers took his work very seriously and championed his designs. Despite being appointed printer to Cambridge University, he was not commercially successful, though responsible for a number of works of the highest quality, depending on the highest quality equipment, paper and inks. A punchcutter named Isaac Moore, and employee of a print foundry owned by Joseph Fry, created in 1766 a derivative of \emph{Baskerville} that worked on lower quality equipment that was widely available, and this has become the modern standard for several 
+John Baskerville (1706--1775), the most original and influential figure in English typographic history, steered the direction of type innovation away from the ``oldstyle'' prevalent during the early to mid eighteenth century toward the ``modern'' style of the later part of that century, and for that reason, his font  is classified as ``transitional''. His work was not accepted happily in England. His competitors suggested that his sharp serifs and high contrast could damage the eyes.\footnote{I take no responsibility for blindness that may  be laid to BaskervilleF. Caveat emptor!} Benjamin Franklin and a number of European type designers took his work very seriously and championed his designs. Despite being appointed printer to Cambridge University, he was not commercially successful, though responsible for a number of works of the highest quality, depending on the highest quality equipment, paper and inks. A punchcutter named Isaac Moore, and employee of a print foundry owned by Joseph Fry, created in 1766 a derivative of \emph{Baskerville} that worked on lower quality equipment that was widely available, and this has become the modern standard for several
 Baskerville revivals. (Storm Baskerville, a very expensive commercial font, seems to be the most authentic of modern Baskerville revivals.) According to \emph{An Atlas of Typeforms} (Sutton and Bartram, 1966) Fry's Baskerville has more in common with later fonts such as Bell, Bulmer and Scotch Roman.  In 1923, Morris Fuller Benton designed for American Type Foundry (ATF) a revival of Fry's Baskerville with a new Italic to replace the original poorly thought-of version in Fry's Baskerville. This version appears in several of their catalogs, and the 1941 catalog has been scanned at high resolution and made available by \textsc{tug}, at \url{http://tug.org/~rlevien/scan/}, in the file {\tt info5}.
 
-The F at the end of BaskervilleF is supposed to suggest both ``Free'' and ``Fry's''. It is  a reworking of \emph{LibreBaskerville}, which I would guess to be the result (at least in Regular and Italic) of  tracings of the high resolution scans of ATF Baskerville (American Type Foundry, 1941), and on the other, an attempt to provide a version of Baskerville more like the traditional version used for print rather than a web font. 
+The F at the end of BaskervilleF is supposed to suggest both ``Free'' and ``Fry's''. It is  a reworking of \emph{LibreBaskerville}, which I would guess to be the result (at least in Regular and Italic) of  tracings of the high resolution scans of ATF Baskerville (American Type Foundry, 1941), and on the other, an attempt to provide a version of Baskerville more like the traditional version used for print rather than a web font.
 
 BaskervilleF provides {\tt Roman}, {\tt Bold}, {\tt Italic} and {\tt
   BoldItalic}. The Regular, Italic and Bold glyphs were derived from
@@ -80,7 +80,7 @@ The package defines two macros, \verb|\useosf| and \verb|\useproportional|, usea
 \useosf % use oldstyle figures throughout, not lining figures
 \useproportional % use proportional figures throughout, not tabular proportional
 \end{verbatim}
-There is a simpler way to achieve essentially the same result, but with the advantage that the figure styles are not loaded until after the math package (if any) is loaded, so that math always uses the default tabular lining figures. 
+There is a simpler way to achieve essentially the same result, but with the advantage that the figure styles are not loaded until after the math package (if any) is loaded, so that math always uses the default tabular lining figures.
 \begin{verbatim}
 % If you use babel, load it here, before baskervillef
 \usepackage[p,osf]{baskervillef} % default figure style is proportional, oldstyle
@@ -134,7 +134,7 @@ and $\uppi$. (The first two are entered as \verb|\mathrm{d}| and
  the latter is entered as \verb|\uppi|.)
 
 \textbf{Simplest form of the \textit{Central Limit Theorem}:} \textit{Let
-$X_1$, $X_2,\cdots$ be a sequence of iid random variables with mean~$0$ 
+$X_1$, $X_2,\cdots$ be a sequence of iid random variables with mean~$0$
 and variance $1$ on a probability space $(\Omega,\mathcal{F},\Pr)$. Then}
 \[\Pr\left(\frac{X_1+\cdots+X_n}{\sqrt{n}}\le v\right)\to\mathfrak{N}(v)\coloneq
 \int_{-\infty}^v \frac{\mathrm{e}^{-t^2/2}}{\sqrt{2\uppi}}\,
@@ -147,4 +147,4 @@ and variance $1$ on a probability space $(\Omega,\mathcal{F},\Pr)$. Then}
 
 %\textfrac{3}{4} \textfrac{7}{8} \textfrac{1}{7} \textfrac{2}{3} \textfrac{4}{5} \textfrac{5}{6} \textfrac{6}{9} \textfrac{8}{1} \textfrac{9}{2} \textfrac{0}{6}
 
-\end{document}  
+\end{document}

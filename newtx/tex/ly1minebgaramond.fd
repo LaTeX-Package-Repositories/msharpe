@@ -3,7 +3,7 @@
 \ProvidesFile{ly1minebgaramond.fd}
     [2022/01/20 (msharpe)  Font definitions for LY1/minebgaramond.]
 
-\def\@textscalefactor{1.05} 
+\def\@textscalefactor{1.05}
 %ebgaramond must be reduced by factor .93 to match xheight of newtxmath
 
 \@ifundefined{ntxmath@scale}{\let\ntxmath@scaled\@empty}

@@ -36,7 +36,7 @@
 \newcommand{\textfrac}[3][]{% like \textfrac[1]{7}{8}
   \mbox{%
     \ifthenelse{\not\equal{#1}{}}%Test for integer portion [optional #1]
-      {\textlf{#1}\kern.05em}{}%         
+      {\textlf{#1}\kern.05em}{}%
     \textsu{#2}%
     \StrRight{#2}{1}[\@digit@]%
     % look for  1, 2, 3, 4, 7

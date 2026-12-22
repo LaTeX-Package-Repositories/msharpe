@@ -1,13 +1,13 @@
 \NeedsTeXFormat{LaTeX2e}[1997/06/01]
-% 
+%
 %:ams
 % Based on Young Ryu's txfonts.sty, v.3.2.1
 % Text and math are now loaded in separate sty files---the text
 % font family need not be txtext. The text font loaded when this package
-% is processed is used for operator names, mathrm, mathit, 
+% is processed is used for operator names, mathrm, mathit,
 % and likewise for mathsf and mathtt.
 % The original txfonts math fonts have been replaced by virtual fonts which
-% render less tightly so that there are many fewer instances 
+% render less tightly so that there are many fewer instances
 % of glyph collisions.
 % These modifications are by Michael Sharpe, msharpe at ucsd dot edu
 
@@ -67,8 +67,8 @@
 \newif\iftx@curlybraces
 \newif\iftx@libertine \newif\iftx@libertinus
 \newif\iftx@vvarbb\newif\iftx@varbb \newif\iftx@symbolsC
-\newif\iftx@gm 
-\newif\iftx@ebgm 
+\newif\iftx@gm
+\newif\iftx@ebgm
 \newif\iftx@bigdelims
 \newif\iftx@liby \newif\iftx@tma % use Times math accents
 \tx@symbolsCtrue
@@ -97,7 +97,7 @@
 \newif\iftx@ebgalth
 \newif\iftx@cochf % switch to long f
 \newif\iftx@cochrho % switch to long rho
-\newif\iftx@fourier 
+\newif\iftx@fourier
 \edef\tx@rmdefault{\rmdefault}
 \edef\tx@encdefault{\encodingdefault}
 \tx@ottrue % default is to use OT1 operators
@@ -339,7 +339,7 @@ amssymbols,uprightGreek,nosubscriptcorrection}
 %\traceon
 \iftx@sbc
   \expandafter\ifx\csname xyversion\endcsname\relax \else
-	\PackageError{newtxmath}{xy package is not compatible with the subscriptcorrection macros}{Either remove xy or disable  
+	\PackageError{newtxmath}{xy package is not compatible with the subscriptcorrection macros}{Either remove xy or disable
 	subscriptcorrection by means of package option nosubscriptcorrection}
   \fi
 	\IfFileExists{\tx@subs}{\loadsubfile{\tx@subs}}%
@@ -449,37 +449,37 @@ amssymbols,uprightGreek,nosubscriptcorrection}
   \iftx@subsfile\else\def\tx@subs{newtx-minion-subs.tex}\fi
   \DeclareSymbolFont{letters}{OML}{zmnmi}{m}{it}
   \SetSymbolFont{letters}{bold}{OML}{zmnmi}{b}{it}
-  \DeclareFontSubstitution{OML}{zmnmi}{m}{it}  
+  \DeclareFontSubstitution{OML}{zmnmi}{m}{it}
  \else
   \iftx@gm
    \iftx@subsfile\else\def\tx@subs{newtx-garamond-subs.tex}\fi
    \DeclareSymbolFont{letters}{OML}{zgmmi}{m}{it}
    \SetSymbolFont{letters}{bold}{OML}{zgmmi}{b}{it}
-   \DeclareFontSubstitution{OML}{zgmmi}{m}{it}  
+   \DeclareFontSubstitution{OML}{zgmmi}{m}{it}
   \else
    \iftx@bv
     \iftx@subsfile\else\def\tx@subs{newtx-baskervald-subs.tex}\fi
     \DeclareSymbolFont{letters}{OML}{zbvmi}{m}{it}
     \SetSymbolFont{letters}{bold}{OML}{zbvmi}{b}{it}
-    \DeclareFontSubstitution{OML}{zbvmi}{m}{it}  
+    \DeclareFontSubstitution{OML}{zbvmi}{m}{it}
    \else
     \iftx@ut
      \iftx@subsfile\else\def\tx@subs{newtx-utopia-subs.tex}\fi
      \DeclareSymbolFont{letters}{OML}{zutmi}{m}{it}
      \SetSymbolFont{letters}{bold}{OML}{zutmi}{b}{it}
-     \DeclareFontSubstitution{OML}{zutmi}{m}{it}          
+     \DeclareFontSubstitution{OML}{zutmi}{m}{it}
     \else
      \iftx@ch
       \iftx@subsfile\else\def\tx@subs{newtx-xcharter-subs.tex}\fi
       \DeclareSymbolFont{letters}{OML}{zchmi}{m}{it}
       \SetSymbolFont{letters}{bold}{OML}{zchmi}{b}{it}
-      \DeclareFontSubstitution{OML}{zchmi}{m}{it}          
+      \DeclareFontSubstitution{OML}{zchmi}{m}{it}
      \else
       \iftx@coch
        \iftx@subsfile\else\def\tx@subs{newtx-cochineal-subs.tex}\fi
        \DeclareSymbolFont{letters}{OML}{zcochmi}{m}{it}
        \SetSymbolFont{letters}{bold}{OML}{zcochmi}{b}{it}
-       \DeclareFontSubstitution{OML}{zcochmi}{m}{it}           
+       \DeclareFontSubstitution{OML}{zcochmi}{m}{it}
       \else
        \iftx@ba
 		\iftx@subsfile\else\def\tx@subs{newtx-baskervillef-subs.tex}\fi
@@ -491,13 +491,13 @@ amssymbols,uprightGreek,nosubscriptcorrection}
          \iftx@subsfile\else\def\tx@subs{newtx-stickstoo-subs.tex}\fi
          \DeclareSymbolFont{letters}{OML}{ntxstx2mi}{m}{it}
          \SetSymbolFont{letters}{bold}{OML}{ntxstx2mi}{b}{it}
-         \DeclareFontSubstitution{OML}{ntxstx2mi}{m}{it}                
+         \DeclareFontSubstitution{OML}{ntxstx2mi}{m}{it}
         \else
          \iftx@ebgm
           \iftx@subsfile\else\def\tx@subs{newtx-ebgaramond-subs.tex}\fi
       	  \DeclareSymbolFont{letters}{OML}{ntxebgmi}{m}{it}
       	  \SetSymbolFont{letters}{bold}{OML}{ntxebgmi}{b}{it}
-      	  \DeclareFontSubstitution{OML}{ntxebgmi}{m}{it}  
+      	  \DeclareFontSubstitution{OML}{ntxebgmi}{m}{it}
          \else
           \iftx@nc
            \iftx@fourier
@@ -505,7 +505,7 @@ amssymbols,uprightGreek,nosubscriptcorrection}
       		\DeclareSymbolFont{letters}{OML}{zncfmi}{m}{it}
       		\SetSymbolFont{letters}{bold}{OML}{zncfmi}{b}{it}
       		\DeclareFontSubstitution{OML}{zncfmi}{m}{it}
-		   \else  
+		   \else
             \iftx@subsfile\else\def\tx@subs{newtx-nc-subs.tex}\fi
       		\DeclareSymbolFont{letters}{OML}{zncmi}{m}{it}
       		\SetSymbolFont{letters}{bold}{OML}{zncmi}{b}{it}
@@ -538,12 +538,12 @@ amssymbols,uprightGreek,nosubscriptcorrection}
             \fi
            \fi
           \fi
-         \fi  
-        \fi  
+         \fi
+        \fi
        \fi
       \fi
      \fi
-    \fi  
+    \fi
    \fi
   \fi
  \fi
@@ -630,7 +630,7 @@ amssymbols,uprightGreek,nosubscriptcorrection}
  \SetSymbolFont{AMSm}{bold}{U}{ntxsym}{b}{n}
  \DeclareFontSubstitution{U}{ntxsym}{m}{n}
  \DeclareSymbolFontAlphabet{\mathbb}{AMSm}
-\fi 
+\fi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%
 % Math Symbols B (MSBM) %
@@ -654,7 +654,7 @@ amssymbols,uprightGreek,nosubscriptcorrection}
 %%%%%%%%%%%%%%%%%%
 % Math Extension %
 %%%%%%%%%%%%%%%%%%
-% no OMX used 
+% no OMX used
 \DeclareFontEncoding{LMX}{}{}
 \DeclareFontSubstitution{LMX}{ntxexx}{m}{n}
 %\DeclareFontFamily{LMX}{ntxexx}{\providecommand{\setEXdimens}{}\setEXdimens}
@@ -711,18 +711,18 @@ amssymbols,uprightGreek,nosubscriptcorrection}
 
 \def\tx@isdigit#1{% #1 should be a single character
 \tx@Isdigit=\z@ %
-\tx@cntz=\number`#1\relax% 
-\ifnum\tx@cntz>47\relax% 
-\ifnum\tx@cntz<58\relax% 
-\tx@Isdigit=\@ne % 
-\fi% 
+\tx@cntz=\number`#1\relax%
+\ifnum\tx@cntz>47\relax%
+\ifnum\tx@cntz<58\relax%
+\tx@Isdigit=\@ne %
+\fi%
 \fi%
 }
 \def\tx@isAlNum#1{% #1 should be a single character
 \tx@IsAlNum=\z@ %
-\tx@cntz=\number`#1\relax% 
-\ifnum\tx@cntz>47\relax% 
-	\ifnum\tx@cntz<58\relax% 
+\tx@cntz=\number`#1\relax%
+\ifnum\tx@cntz>47\relax%
+	\ifnum\tx@cntz<58\relax%
 		\tx@IsAlNum=\@ne %
 	\else
 		\ifnum\tx@cntz>64\relax%
@@ -737,7 +737,7 @@ amssymbols,uprightGreek,nosubscriptcorrection}
 			\fi
 		\fi
 	\fi
-\fi 
+\fi
 }
 %\def\tx@XXX#1#2\@nil{% #1=first character, #2=rest of string
 %\tx@isdigit{#1}%
@@ -830,7 +830,7 @@ amssymbols,uprightGreek,nosubscriptcorrection}
 %\def\s@@b{\iftx@sbc\expandafter\s@@b@\else\expandafter\sb\fi}
 %\def\s@@b@#1{\def\next@@@@{#1}%
 %\expandafter\def\expandafter\next@\expandafter{\detokenize{#1}}%
-%\if\relax\next@\def\next{} 
+%\if\relax\next@\def\next{}
 %\else
 %\edef\tx@XXXcmd{\noexpand\tx@XXX \next@\noexpand\@nil}
 %\edef\next{\tx@XXXcmd}% first character
@@ -902,10 +902,10 @@ amssymbols,uprightGreek,nosubscriptcorrection}
   \DeclareMathDelimiter{\lfloor}{\mathopen}{symbols}{98}{largesymbols}{4}
   \DeclareMathDelimiter{\rfloor}{\mathclose}{symbols}{99}{largesymbols}{5}
   \DeclareMathDelimiter{\lceil}{\mathopen}{symbols}{100}{largesymbols}{6}
-  \DeclareMathDelimiter{\rceil}{\mathclose}{symbols}{101}{largesymbols}{7}  
+  \DeclareMathDelimiter{\rceil}{\mathclose}{symbols}{101}{largesymbols}{7}
   \iftx@curlybraces
     \DeclareMathDelimiter{\lbrace}{\mathopen}{symbols}{215}{largesymbols}{142}
-    \DeclareMathDelimiter{\rbrace}{\mathclose}{symbols}{216}{largesymbols}{143}  
+    \DeclareMathDelimiter{\rbrace}{\mathclose}{symbols}{216}{largesymbols}{143}
   \else
     \DeclareMathDelimiter{\lbrace}{\mathopen}{symbols}{102}{largesymbols}{8}
     \DeclareMathDelimiter{\rbrace}{\mathclose}{symbols}{103}{largesymbols}{9}
@@ -1226,7 +1226,7 @@ amssymbols,uprightGreek,nosubscriptcorrection}
 \def\overVec@#1#2#3{\mathop{\vbox{\ialign{##\crcr\noalign{\kern-.2ex}%
 #1#2\crcr\noalign{\kern\ntxmath@vecsep\nointerlineskip}% kern controls sep to arrow
 $\m@th\hfil #2#3\hfil$\crcr}}}}
-%%%%%%%% End txvec code 
+%%%%%%%% End txvec code
 
 \def\overgroup#1{\mathop{\vbox{\ialign{##\crcr\noalign{\kern.4\p@}%
 \downgroupfill\crcr\noalign{\kern1.5\p@\nointerlineskip}%
@@ -2090,7 +2090,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
   \re@DeclareMathSymbol{\varkappaup}{\mathord}{lettersA}{42}
 \fi
   		\let\varkappa\varkappait
-% upright  Greek 
+% upright  Greek
 \re@DeclareMathSymbol{\Gammaup}{\mathalpha}{lettersA}{0}
 \re@DeclareMathSymbol{\Deltaup}{\mathalpha}{lettersA}{1}
 \re@DeclareMathSymbol{\Thetaup}{\mathalpha}{lettersA}{2}
@@ -2466,7 +2466,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 \DeclareRobustCommand*{\varmathbb}[1]{\ntx@@vbb#1\@nil}
 \let\vmathbb=\varmathbb % was once different, but no longer so
 %% Original \varmathbb macro, slightly polished
-%\def\DoFutureLet{% 
+%\def\DoFutureLet{%
 %   \def\@FutureLetDecide{%
 %     \ifx\@nil\@FutureLetToken
 %        \def\@FutureLetNext{\@EachCharacterDone}
@@ -2717,8 +2717,8 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 
 %%%%%%
 %% Experimental code May 8, 2018
-%\newcount\ntx@numstart 
-%\newcount\ntx@UCstart 
+%\newcount\ntx@numstart
+%\newcount\ntx@UCstart
 %\newcount\ntx@lcstart
 %\newcount\ntx@tmpc
 %\newcount\ntx@imath
@@ -2727,7 +2727,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 %\def\ntx@fam{}
 %\def\ntx@char{}
 %\def\ntx@alfa#1#2#3#4#5#6#7{%#1=string, #2=UC,#3=lc,#4=imath,#5=jmath,#6=numstart,#7=fam
-%	\ntx@UCstart=#2 
+%	\ntx@UCstart=#2
 %	%\gdef\xx{x#3x}
 %	\@xp\ifblank\@xp{#3}{\ntx@lcstart=512 }{\ntx@lcstart=#3}
 %	\@xp\ifblank\@xp{#4}{\ntx@imath=512 }{\ntx@imath=#4}
@@ -2761,7 +2761,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 %		\ifnum\ntx@numstart>255\relax #1\ntx@tmpc=256 \message{^^JNo digits in this alphabet^^J}
 %		\else
 %			\advance\ntx@tmpc -48 % 0..9
-%			\advance\ntx@tmpc \ntx@numstart 
+%			\advance\ntx@tmpc \ntx@numstart
 %		\fi
 %	\else
 %		\ifnum\tx@IsAlNum=\tw@ % it's UC
@@ -2838,7 +2838,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 \iftx@vvarbb
   \let\mathbb\vvmathbb %\DeclareRobustCommand*{\mathbb}{\vvmathbb}
 \else
-  \iftx@varbb 
+  \iftx@varbb
     \let\mathbb\vmathbb %\DeclareRobustCommand*{\mathbb}{\varmathbb}
   \else
     \iftx@ams\else\let\mathbb\vmathbb\fi
@@ -3027,7 +3027,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 \DeclareRobustCommand{\openbox}{}
 % the spaces below after openbox and textsquare should not be removed
 \expandafter\let\csname openbox \expandafter\endcsname
-               \csname textsquare \endcsname 
+               \csname textsquare \endcsname
 %\DeclareRobustCommand{\textsquare}{\begingroup \usefont{U}{ntxsya}{m}{n}\thr@@\endgroup}
 %\DeclareRobustCommand{\openbox}{\begingroup \usefont{U}{ntxsya}{m}{n}\thr@@\endgroup}
 
@@ -3090,7 +3090,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 
 % Special constructions for Minion, where we cannot make real compound symbols
   \iftx@minion % minion does not have hslash, lambdabar, lambdaslash,Zbar
-    \let\hslash\@empty \let\lambdaslash\@empty 
+    \let\hslash\@empty \let\lambdaslash\@empty
     \let\lambdabar\@empty \let\Zbar\@empty
   	\DeclareMathSymbol{\highbar}{\mathord}{lettersA}{252}
   	\DeclareMathSymbol{\slashbar}{\mathord}{lettersA}{253}
@@ -3108,7 +3108,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 \DeclareMathSizes{7}    {7.3}    {5.5}    {5.5}
 \DeclareMathSizes{8}    {8}    {6}    {5.5}
 \DeclareMathSizes{9}    {9}    {6.6}    {5.5}
-\DeclareMathSizes{10}   {10}   {7.3}  {5.5} 
+\DeclareMathSizes{10}   {10}   {7.3}  {5.5}
 \DeclareMathSizes{10.95}{10.95}{8}    {6.1}
 \DeclareMathSizes{11}   {10.95}{8}    {6.1}
 \DeclareMathSizes{12}   {12}   {8.8}    {6.6}
@@ -3151,9 +3151,9 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
   \typeout{***}}
 %%%%%%% Additional pdf to unicode values not in Ross Moore's collection
 % Conditional needed for engines other than pdflatex
-\ifx\pdfglyphtounicode\@undefined \else 
+\ifx\pdfglyphtounicode\@undefined \else
 \pdfgentounicode=1
-\pdfglyphtounicode{nPerp}{2AEB 2215}% .. .. 
+\pdfglyphtounicode{nPerp}{2AEB 2215}% .. ..
 \pdfglyphtounicode{periodcentered.B}{00B7}
 \pdfglyphtounicode{periodcentered.BB}{22C5}
 \pdfglyphtounicode{openbullet.S}{25CB}
@@ -3168,7 +3168,7 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 \pdfglyphtounicode{NUL}{0060 0060 0060 0060 0060 0060 0060 0060}%
 \pdfglyphtounicode{uni222B.dsp}{222B FE01}%
 \pdfglyphtounicode{summationdisplay.1}{2211 FE01}%
-\pdfglyphtounicode{summationdisplay}{2211 FE01}%    
+\pdfglyphtounicode{summationdisplay}{2211 FE01}%
 \pdfglyphtounicode{radicalbig}{221A FE01}%
 \pdfglyphtounicode{radicalbigg}{221A FE02}%
 \pdfglyphtounicode{radicalBig}{221A FE03}%
@@ -3177,8 +3177,8 @@ $\hfil\displaystyle{#1}\hfil$\crcr%
 
 % Code from Murray Eisenberg for a macro \widebar to complement \widehat and \widetilde
 % Original by Hendrik Vogt
-% http://tex.stackexchange.com/questions/16337/can-i-get-a-widebar-without-using-the-mathabx-package/60253#60253
-% Modified at http://tex.stackexchange.com/questions/186607/combine-boldsymbol-and-widebar
+% https://tex.stackexchange.com/questions/16337/can-i-get-a-widebar-without-using-the-mathabx-package/60253#60253
+% Modified at https://tex.stackexchange.com/questions/186607/combine-boldsymbol-and-widebar
 \newcommand*\if@single[3]{%
   \setbox0\hbox{${\mathaccent"0362{#1}}^H$}%
   \setbox2\hbox{${\mathaccent"0362{\kern0pt#1}}^H$}%

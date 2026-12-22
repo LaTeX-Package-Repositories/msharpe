@@ -1,8 +1,8 @@
 % !TEX TS-program = pdflatexmk
 \documentclass[11pt]{article}
-\pdfmapfile{=mathalpha.map}  
+\pdfmapfile{=mathalpha.map}
 %\pdfmapfile{+BOONDOXUprScr.map}
-\usepackage[margin=1in]{geometry} 
+\usepackage[margin=1in]{geometry}
 \usepackage[parfill]{parskip}\usepackage{url}
 \usepackage{graphicx}
 \DeclareFontEncoding{LS1}{}{}
@@ -48,7 +48,7 @@ font sizes are locked into  a size sequence that was appropriate for \textsf{met
 \item  the font metrics are designed for text rather than math mode, leading to awkward spacing, subscript placement and accent placement when used for the latter;
 \item the means of selecting a set of math alphabets varies from package to package.
 \end{itemize}
-The goal of this package is to provide remedies for the above, where  possible. This means, in effect, providing virtual fonts with my personal effort at correcting the metric issues, rewriting the font-loading macros usually found in a \textsf{.sty} and/or \textsf{.fd} files to admit a scale factor in all cases, and providing a \textsf{.sty} file which is extensible and from which any such math alphabet may be specified using a standard recipe. 
+The goal of this package is to provide remedies for the above, where  possible. This means, in effect, providing virtual fonts with my personal effort at correcting the metric issues, rewriting the font-loading macros usually found in a \textsf{.sty} and/or \textsf{.fd} files to admit a scale factor in all cases, and providing a \textsf{.sty} file which is extensible and from which any such math alphabet may be specified using a standard recipe.
 
 For example, the following fonts are potentially suitable as  targets for \verb|\mathcal| or \verb|\mathscr| and are either included as part of \TeX Live, as free downloads from CTAN or other free sources, or from commercial sites.
 \begin{verbatim}
@@ -72,7 +72,7 @@ bickham % from commercial Bickham Script
 bickhams % using semibold for Latex regular
 stix % from STIX
 txupr % upright calligraphic based on txfonts
-boondoxupr % upright calligraphic based on STIX script 
+boondoxupr % upright calligraphic based on STIX script
 kp % regular and bold weights from kpfonts---script only
 stixplain % STIX1 calligraphic
 stixfancy % STIX1 script
@@ -128,7 +128,7 @@ Use of \textsf{zapfc} as a value for either \textsf{cal} or \textsf{scr} require
  (It is distributed as part of \TeX\ Live and MiKTeX.)
 \item Use of \textsf{mma} as a value  requires that you have access to the older mathematic fonts from Mathematica versions near 3.\\
 The support files developed by Jens-Peer Kuska may be downloaded from \textsc{ctan}. (Search for {\tt Mathematica}.)\\
-In particular, {\tt wolfram.map} must be enabled. Virtual fonts with metrics that are suitable for math mode are also required. 
+In particular, {\tt wolfram.map} must be enabled. Virtual fonts with metrics that are suitable for math mode are also required.
 \item Use of \textsf{mathpi}  requires that you purchase and install the Adobe Mathematical Pi fonts (\#2 and \#6) or  clones thereof.%If you choose to buy them, you may download support files, including virtual fonts with tuned metrics, from \\
 %\url{http://public.me.com/mjsharpe/mathpiTDS.zip}.
 \item The {\tt pxtx} package consists of virtual fonts drawn from the math alphabets in the {\tt pxfonts} and {\tt txfonts} packages, with modified metrics. The calligraphic fonts are identical to those in the Mathematica package, but the others seem distinct. The {\tt pxtx} package is part of \TeX\ Live and MiKTeX.
@@ -136,9 +136,9 @@ In particular, {\tt wolfram.map} must be enabled. Virtual fonts with metrics tha
 \item The ESSTIX collection is a creation of Elsevier Publishing in 2000, though never officially released by them. Before development was complete, the collection was donated to the STIX math font project, to which it seems to have been a precursor. Distribution has since been deprecated, but in my opinion, math alphabet fonts, especially math script fonts,  are so rare that none should be allowed to become extinct. The BlackBoard Bold ESSTIX font (\textsf{ESSTIX14}) is  close to both the mathpi and Fourier Blackboard Bold fonts, and the fraktur ESSTIX font (\textsf{ESSTIX15}) is  similar to mathpi fraktur. However, the ESSTIX script font (\textsf{ESSTIX13}) seems to be a distinct and interesting face. The PostScript versions of these fonts have been  hard to find, but the TrueType versions may be found embedded within the \textsf{Amaya} project, available at\\
 \url{http://www.w3.org/Amaya/}.\\
     The ESSTIX PostScript fonts, virtual math fonts  and \LaTeX\ support files are distributed  as part of \TeX\ Live and MiKTeX.\\
-This provides virtual fonts with tfm names \textsf{esstixcal}, \textsf{esstixbb} and \textsf{esstixfrak}. 
+This provides virtual fonts with tfm names \textsf{esstixcal}, \textsf{esstixbb} and \textsf{esstixfrak}.
 \item The STIX fonts are currently (2021) distributed only in OpenType and PostScript ({\tt pfb}) formats. The PostScript BOONDOX fonts (in the USA, \emph{the boondocks} and \emph{the sticks} are essentially synonymous) containing their  calligraphic, fraktur and double-struck (blackboard bold) alphabets in regular and bold weights were manufactured from STIX {\tt.otf} fonts using \textsf{FontForge}. Virtual fonts were then created using \textsf{fontinst} to customize the metrics for positioning accents and subscripts.
-\item STIX has now become a legacy package and is being replaced by STIX2, which has many similarities to STIX but also many dramatic differences. The calligraphic alphabets are quite different, the fraktur and blackboard bold not so much. 
+\item STIX has now become a legacy package and is being replaced by STIX2, which has many similarities to STIX but also many dramatic differences. The calligraphic alphabets are quite different, the fraktur and blackboard bold not so much.
 \item Two  new BB options are available starting with {\tt mathalpha} 1.144---\textsf{ncmbbr} and \textsf{ncmbbk}, both derived from the BB alphabets in {\tt NewCMMath}, with suffixes \text{r, k} standing for regular and book weights respectively. (There is also a bold weight (more properly medium weight) with suffix \textsf{b}.) For comparison: weights \textsf{r, k, b} look like {\ncmbbr Ab12}, {\ncmbbk Ab12} and {\ncmbbb Ab12}. Regular is IMO suited only for Computer Modern based math fonts.
 \item TeX permits only 16 different math families, and a typical math font setup can easily lead to 7 or 8 before you even begin. The {\tt bm} package will add 4 additional bold families even if you don't make any use of them. It's easy to see that adding new math alphabets can lead to problems with the math families count, and the problems can be compounded if the alphabets were not set up with these issues in mind.
 
@@ -148,13 +148,13 @@ There are two basic ways to construct a math alphabet. In both cases, one must c
 In this package I have tried to  maximize the use of \verb|\DeclareMathAlphabet|.
 
 The other significant hazard in using external math alphabets is that, with a normal construction, if you use only the bold version of a math alphabet, you will use up two math family slots---one for normal weight and one for bold. It is therefore advantageous to provide a means of loading only the bold weight and referencing it as if it were the normal weight. This is possible in versions 1.14 and higher, using the options described above.
-\item In view of the information in the preceding above, you may wish to consider, given a choice, of how a given alphabet is constructed. If using \textbf{Case 1}, the available characters that are not Roman alphabetic or the numeral 1 can be accessed only as text characters, and that may be acceptable as you can insert text in a math environment using a simple \verb|\mbox{}| if you are in basic {\tt displaystyle} or {\tt textstyle}, and with the more capable \verb|\text{}| macro if you are using {\tt amsmath}. Here is a small example. Were you to load this package with the line 
+\item In view of the information in the preceding above, you may wish to consider, given a choice, of how a given alphabet is constructed. If using \textbf{Case 1}, the available characters that are not Roman alphabetic or the numeral 1 can be accessed only as text characters, and that may be acceptable as you can insert text in a math environment using a simple \verb|\mbox{}| if you are in basic {\tt displaystyle} or {\tt textstyle}, and with the more capable \verb|\text{}| macro if you are using {\tt amsmath}. Here is a small example. Were you to load this package with the line
 \begin{verbatim}
 \usepackage[bb=stixtwo]{mathalpha}
 \end{verbatim}
 the package would start to read the lines
 \begin{verbatim}
-\DeclareFontFamily{U}{stixtwobb}{\skewchar\font=45}% 
+\DeclareFontFamily{U}{stixtwobb}{\skewchar\font=45}%
 \DeclareFontShape{U}{stixtwobb}{m}{n}{<->\mathalfa@bbscaled  stix2-mathbb}{}
 \end{verbatim}
 which define a font family {\tt stixtwobb} with encoding {\tt U} (undefined) whose only attribute entry is \verb|{m}{n}| (regular weight, upright shape) which, when invoked, loads its glyph metric data from {\tt stix2-mathbb.tfm} scaled by the factor \verb|\mathalfa@bbscaled| that was set by the option {\tt bbscaled}. Following that, the code test whether the option {\tt bbsymbols} was given, and, since not, it proceeds to use \verb|\DeclareMathAlphabet|. It then makes definitions of the symbols outside the range, like
@@ -173,21 +173,21 @@ The following are my opinions. No objective judgment should be inferred.
 \begin{itemize}
 \item
 If your interest in math fonts goes beyond the basic level, you should look into the commercial products \textsf{Lucida} from \url{http://www.tug.org/store/lucida/order.html} and \textsf{Mathtime Pro 2} from \url{http://pctex.com}. Both are high quality products, and are excellent values for the prices. Even if you only use small pieces of the collections, these are much better buys than most commercial text fonts.
-\item 
+\item
 The Mathematica fonts are not of very high quality as a collection, but they have some good parts. In particular, the calligraphic math font may be turned into a useful target for \verb|\mathcal| after its metrics have been fine-tuned.
  You are missing out on some good stuff if you don't install this free collection.
 \item The {\tt txfonts} and {\tt pxfonts} packages provide a number of math alphabets that deserve more attention---the fraktur in particular is quite handsome but should perhaps be scaled up a bit.
 \item
-The \textsf{rsfs} package is not suitable for \verb|\mathcal|, being much too slanted. The best options for \verb|\mathcal| are \textsf{rsfso}, \textsf{esstix}, \textsf{boondoxo} and \textsf{mt}, the latter requiring the (non-free) \textsf{mtpro2} collection. 
+The \textsf{rsfs} package is not suitable for \verb|\mathcal|, being much too slanted. The best options for \verb|\mathcal| are \textsf{rsfso}, \textsf{esstix}, \textsf{boondoxo} and \textsf{mt}, the latter requiring the (non-free) \textsf{mtpro2} collection.
 \item
 If you own the \textsf{mtpro2} collection, look into the `curly' script font, which seems useful, though a bit heavy.
-\item It is questionable whether there is value in the \textsf{Mathpi} fonts given that there are free close approximants to each of them. 
+\item It is questionable whether there is value in the \textsf{Mathpi} fonts given that there are free close approximants to each of them.
 \item The STIX (BOONDOX) calligraphic font is quite handsome. I  prefer it to be less sloped, along the lines of rsfso. This is provided by the option {\tt boondoxo}, which provides virtual fonts sloped approximately like {\tt rsfso}.
 \end{itemize}
 
 \textsc{Height Comparisons:}
 
-The CapHeight of a font is supposed to represent the height of capital letters in the font in units where 1000 is equal to 1{\tt em}, the size of \verb|\quad| which, for a font of nominal size 10{\tt pt} is in most cases equal to 10{\tt pt}.  Script fonts often have irregularly sized capital letters, and the CapHeight should perhaps represent the median height of capitals. This is not always so. For example, \textsf{pzc} (Adobe Zapf Chancery) and \textsf{uzc} (its URW clone) have the same glyph metrics, but their CapHeights are listed respectively as 708 and 573. These numbers, taken from their AFM files, represent in the first case the second greatest height of  capital letters and the second case the second smallest. If the CapHeight is to provide useful information about scaling the font, a more central value is 595, indicating that in most cases, Zapf Chancery usually needs to be scaled up by about 15\%. 
+The CapHeight of a font is supposed to represent the height of capital letters in the font in units where 1000 is equal to 1{\tt em}, the size of \verb|\quad| which, for a font of nominal size 10{\tt pt} is in most cases equal to 10{\tt pt}.  Script fonts often have irregularly sized capital letters, and the CapHeight should perhaps represent the median height of capitals. This is not always so. For example, \textsf{pzc} (Adobe Zapf Chancery) and \textsf{uzc} (its URW clone) have the same glyph metrics, but their CapHeights are listed respectively as 708 and 573. These numbers, taken from their AFM files, represent in the first case the second greatest height of  capital letters and the second case the second smallest. If the CapHeight is to provide useful information about scaling the font, a more central value is 595, indicating that in most cases, Zapf Chancery usually needs to be scaled up by about 15\%.
 
  For the purpose of making scale factors to mediate between these disparate fonts, the following chart may be helpful.
 
@@ -333,7 +333,7 @@ Here are some samples from the fonts mentioned above:
 \sample{{\tt\small boondox} (BOONDOX fraktur):} {\usefont{U}{BOONDOX-frak}{m}{n}\al\\\alx}
 
 \sample{{\tt\small boondox} (BOONDOX fraktur-bold):} {\usefont{U}{BOONDOX-frak}{b}{n}\al\\\alx}
- 
+
 \sample{{\tt\small stix2} (STIX2 fraktur):} {\usefont{LS1}{stix2frak}{m}{n}\al\\\alx}
 
 \sample{{\tt\small stix2} (STIX2 fraktur-Bold):} {\usefont{LS1}{stix2frak}{b}{n}\al\\\alx}
@@ -527,7 +527,7 @@ Here are some samples from the fonts mentioned above:
 \textsc{Notes:}
 \begin{itemize}
 \item Not many Blackboard Bold fonts contain Greek alphabets. A notable exception is {\tt bbold} and its new successor, {\tt bboldx}. The latest version of {\tt dsserif} supports most uppercase Greek letters.
-\item Several Blackboard Bold fonts (\verb|STIX*|, \verb|\tt ncmbb*|) contain a few Greek, dotless and slanted symbols, typically {\ncmbbb \char123 \char124 \char128 \char129 \char130 \char131 \char132 \char133 \char134 \char135 \char136 \char137}. Using one of these symbols in a fragment of math is best handled by using \verb|\usefont| and the {\tt amsmath} \verb|\text| macro. For example, in the current math font, {\tt stixtwo},  $\mathbb{\Gamma}$ is in slot 0 and you can define a text character for it by 
+\item Several Blackboard Bold fonts (\verb|STIX*|, \verb|\tt ncmbb*|) contain a few Greek, dotless and slanted symbols, typically {\ncmbbb \char123 \char124 \char128 \char129 \char130 \char131 \char132 \char133 \char134 \char135 \char136 \char137}. Using one of these symbols in a fragment of math is best handled by using \verb|\usefont| and the {\tt amsmath} \verb|\text| macro. For example, in the current math font, {\tt stixtwo},  $\mathbb{\Gamma}$ is in slot 0 and you can define a text character for it by
 \begin{verbatim}
 \def\txtbbGamma{{\usefont{U}{stixtwobb}{m}{n}\char0 }}
 \end{verbatim}

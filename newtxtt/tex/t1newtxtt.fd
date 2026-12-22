@@ -14,13 +14,13 @@
 
 \expandafter\ifx\csname newtxtt@fig\endcsname\relax
     \def\newtxtt@@fig{a}
-\else   
+\else
     \let\newtxtt@@fig\newtxtt@fig
 \fi
 
 \let\newtxtt@@upq\@empty
 \expandafter\ifx\csname txtt@upqfalse\endcsname\relax
-\csname iftrue\endcsname 
+\csname iftrue\endcsname
 % fix proposed by Jean Francois Burnol to prevent "extra \fi"
 % error when using newtxtt directly from fd.
 \else

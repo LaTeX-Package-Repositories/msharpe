@@ -12,11 +12,11 @@
 \RequirePackage{fontenc,fontaxes}
 \RequirePackage{ifthen,iftex,etoolbox,scalefnt}
 
-% \textfrac macro for type1 libertine and libertinus 
+% \textfrac macro for type1 libertine and libertinus
 \newcommand{\lbtntextfrac}[3][]{% like \lbtntextfrac[1]{7}{8}
   \mbox{%
     \ifthenelse{\not\equal{#1}{}}%Test for integer portion [optional #1]
-      {\textlf{#1}\kern.1em}{}%         
+      {\textlf{#1}\kern.1em}{}%
     {\sustyle#2}% numerator
     \StrRight{#2}{1}[\@digit@]%
     % look for  1, 2, 3, 7, 8
@@ -77,7 +77,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 %Enginecheck
 %iftex's \iftutex is true for LuaTeX and XeTeX
 \newif\ifntx@otftext
-\iftutex\ntx@otftexttrue\fi 
+\iftutex\ntx@otftexttrue\fi
 \def\ntx@Mopt{}
 \def\ntx@Topt{}
 
@@ -94,7 +94,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 }%
 %\traceoff
 %%%%StartOptions
-%\newif\ifntx@nofontspec 
+%\newif\ifntx@nofontspec
 % must load fontspec if unicode engine
 \newif\ifntx@otfmath %\ntx@otfmathfalse % default is type1 math
 %\newdimen\ntx@dima
@@ -110,7 +110,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \newcommand*{\ntxtext@sf}{}% not understood by libertinus-otf
 
 \newcommand*{\ntxtext@scale}{0}
-\newcommand*{\ntxmath@scale}{1} 
+\newcommand*{\ntxmath@scale}{1}
 %\traceon
 \DeclareOptionX{scaled}[1]{\renewcommand*{\ntxmath@scale}{#1}}
 \DeclareOptionX{scale}[1]{\renewcommand*{\ntxmath@scale}{#1}}
@@ -159,9 +159,9 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 %\newif\ifntx@fourier
 \def\ntx@dfltTF{newtxtext} % the default text font package name
 \def\ntx@text{\let\ntx@TF=\ntx@dfltTF % the text font package name
-\def\ntx@MF{} % option name for flavor of newtxmath 
+\def\ntx@MF{} % option name for flavor of newtxmath
 \def\ntx@id{0} % identifier for font properties
-\def\ntx@sc{ntx@scale} % macro name for scale factor in font package 
+\def\ntx@sc{ntx@scale} % macro name for scale factor in font package
 \def\ntx@minfam{minntx} %roman font, tabular lining fd, used in math
 }
 \ntx@text % set the default
@@ -319,7 +319,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
   %\show\ntxtext@scale
 \fi
 \def\ntxtext@scaled{s*[\ntxtext@scale]}
-  
+
 \ifntx@otfmath
    \ifnum\ntx@id>0
      \PackageWarning{newtx.sty}{Reverting to newtxtext: newtx with option {\tt otfmath} can not handle other text packages.}
@@ -346,10 +346,10 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \ifthenelse{\not\equal{\tx@helvratio}{.94}}%
       {\PassOptionsToPackage{helvratio=\tx@helvratio}%
       {newtxtext}}{}
-      
+
 \iftx@tt\renewcommand*{\ttdefault}{ntxtt}\fi
 \iftx@tt\else%
-      \PassOptionsToPackage{nott=true}{newtxtext}  
+      \PassOptionsToPackage{nott=true}{newtxtext}
 \fi
 %\ifntx@badnof\PackageError{newtx.sty}{Incompatible options, nofontspec and otfmath}{Incompatible options, nofontspec and otfmath}\fi
 % Set the text scale macros appropriately
@@ -431,13 +431,13 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \@ifundefined{tx@sfrVC}{\def\tx@sfrVC{305}}{}% vertical center of sfrac
 \@ifundefined{tx@sfrVS}{\def\tx@sfrVS{100}}{} % space above/below bar
 \@ifundefined{tx@sfrTH}{\def\tx@sfrTH{46}}{} % bar thickness
-\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.9}}{} % scale defigures by this 
+\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.9}}{} % scale defigures by this
 %\def\destyle{\sufigures} \def\nustyle{\sufigures}
 %\iflibertine@otf%
 %\providecommand{\textfrac}[3][]{{%
 %\mbox{%
 %    \ifthenelse{\not\equal{#1}{}}%Test for integer portion [optional #1]
-%      {\textlf{#1}\kern.02em}{}%         
+%      {\textlf{#1}\kern.02em}{}%
 %{\addfontfeature{RawFeature=+frac}#2/#3}}%
 %}}
 \or % 2, etbb
@@ -459,14 +459,14 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \@ifundefined{tx@sfrVC}{\def\tx@sfrVC{318}}{}% vertical center of sfrac
 \@ifundefined{tx@sfrVS}{\def\tx@sfrVS{90}}{} % space above/below bar
 \@ifundefined{tx@sfrTH}{\def\tx@sfrTH{46}}{} % bar thickness
-\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.9}}{} % scale defigures by this 
+\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.9}}{} % scale defigures by this
 
 %\iflibertine@otf%
 %\providecommand{\textfrac}[3][]{{%
 %{{%
 % \mbox{%
 %    \ifthenelse{\not\equal{#1}{}}%Test for integer portion [optional #1]
-%      {\textlf{#1}\kern.02em}{}%         
+%      {\textlf{#1}\kern.02em}{}%
 %{\addfontfeature{RawFeature=+frac}#2/#3}}%
 %}}}}
 \or % 4, MinionPro
@@ -478,7 +478,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 %\@ifundefined{tx@sfrVC}{\def\tx@sfrVC{317}}{}% vertical center of sfrac
 %\@ifundefined{tx@sfrVS}{\def\tx@sfrVS{106}}{} % space above/below bar
 %\@ifundefined{tx@sfrTH}{\def\tx@sfrTH{54}}{} % bar thickness
-%\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.9}}{} % scale defigures by this 
+%\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.9}}{} % scale defigures by this
 \or % 5, cochineal
 \def\tx@sfrac{X}
 \@ifundefined{tx@xht}{\def\tx@xht{430}}{} % lowercase letters
@@ -506,7 +506,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \@ifundefined{tx@sfrVC}{\def\tx@sfrVC{305}}{}% vertical center of sfrac
 \@ifundefined{tx@sfrVS}{\def\tx@sfrVS{90}}{} % space above/below bar
 \@ifundefined{tx@sfrTH}{\def\tx@sfrTH{46}}{} % bar thickness
-\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.9}}{} % scale defigures by this 
+\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.9}}{} % scale defigures by this
 %\def\destyle{\sufigures} \def\nustyle{\sufigures}
 %\providecommand{\textfrac}[3][]{\textlf{#1}\kern.01em{\addfontfeature{RawFeature=+frac}#2/#3}}
 %\iflibertine@otf%
@@ -514,7 +514,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 %{{%
 % \mbox{%
 %    \ifthenelse{\not\equal{#1}{}}%Test for integer portion [optional #1]
-%      {\textlf{#1}\kern.02em}{}%         
+%      {\textlf{#1}\kern.02em}{}%
 %{\addfontfeature{RawFeature=+frac}#2/#3}}%
 %}}}}
 \or % 11, erewhon
@@ -526,7 +526,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \@ifundefined{tx@sfrVC}{\def\tx@sfrVC{320}}{}% vertical center of sfrac
 \@ifundefined{tx@sfrVS}{\def\tx@sfrVS{106}}{} % space above/below bar
 \@ifundefined{tx@sfrTH}{\def\tx@sfrTH{58}}{} % bar thickness
-\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.8}}{} % scale defigures by this 
+\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.8}}{} % scale defigures by this
 \or % 12, XCharter
 \def\tx@sfrac{X}
 \@ifundefined{tx@xht}{\def\tx@xht{481}}{} % lowercase letters
@@ -536,7 +536,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \@ifundefined{tx@sfrVC}{\def\tx@sfrVC{341}}{}% vertical center of sfrac
 \@ifundefined{tx@sfrVS}{\def\tx@sfrVS{106}}{} % space above/below bar
 \@ifundefined{tx@sfrTH}{\def\tx@sfrTH{54}}{} % bar thickness
-\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.8}}{} % scale defigures by this 
+\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.8}}{} % scale defigures by this
 \or % 13, stickstoo
 \def\tx@sfrac{X}
 \@ifundefined{tx@xht}{\def\tx@xht{473}}{} % lowercase letters
@@ -546,7 +546,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \@ifundefined{tx@sfrVC}{\def\tx@sfrVC{320}}{}% vertical center of sfrac
 \@ifundefined{tx@sfrVS}{\def\tx@sfrVS{106}}{} % space above/below bar
 \@ifundefined{tx@sfrTH}{\def\tx@sfrTH{56}}{} % bar thickness
-\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.75}}{} % scale defigures by this 
+\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.75}}{} % scale defigures by this
 \or % 14, scholax
 \def\tx@sfrac{X}
 \@ifundefined{tx@xht}{\def\tx@xht{466}}{} % lowercase letters
@@ -556,7 +556,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \@ifundefined{tx@sfrVC}{\def\tx@sfrVC{352}}{}% vertical center of sfrac
 \@ifundefined{tx@sfrVS}{\def\tx@sfrVS{106}}{} % space above/below bar
 \@ifundefined{tx@sfrTH}{\def\tx@sfrTH{70}}{} % bar thickness
-\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.8}}{} % scale defigures by this 
+\@ifundefined{tx@sfrSC}{\def\tx@sfrSC{.8}}{} % scale defigures by this
 \or % 15, scholax/fourier
 \def\tx@sfrac{X}
 \@ifundefined{tx@xht}{\def\tx@xht{466}}{} % lowercase letters
@@ -570,7 +570,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \or % 16, gelasio
 \def\tx@sfrac{X}
 \@ifundefined{tx@xht}{\def\tx@xht{485}}{} % lowercase letters
-\@ifundefined{tx@deht}{\def\tx@deht{473}}{} % denominator figures 
+\@ifundefined{tx@deht}{\def\tx@deht{473}}{} % denominator figures
 \@ifundefined{tx@nubase}{\def\tx@nubase{246}}{} % baseline of numerators
 \@ifundefined{tx@debase}{\def\tx@debase{0}}{} % baseline of denoms
 \@ifundefined{tx@sfrVC}{\def\tx@sfrVC{360}}{}% vertical center of sfrac
@@ -585,7 +585,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 %{\PassOptionsToPackage{\ntx@textopt}{\ntx@TF}}
 
 %\newdimen\tx@sixem\tx@sixem6pt % for checking if a number refers to ex
-\newdimen\tx@x \newdimen\tx@y 
+\newdimen\tx@x \newdimen\tx@y
 
 % convert numerical entry that may be multiple of ex  or em value
 %\def\tx@toex#1{\tx@x#1pt \ifdim\tx@x<\z@\tx@y=-\tx@x\else\tx@y=\tx@x\fi \ifdim\tx@y>\tx@sixem \tx@x=\dimexpr 1pt * (\dimexpr #1pt\relax) / \dimexpr \tx@xht pt\relax\relax\fi}
@@ -622,7 +622,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \newcommand*{\textsfrac}[3][]{% like \textsfrac[1]{23}{34}
 \mbox{%
     \ifthenelse{\not\equal{#1}{}}%Test for integer portion [optional #1]
-      {\textlf{#1}\kern.04em}{}%         
+      {\textlf{#1}\kern.04em}{}%
 	{\hmode@bgroup%
 \ooalign{%
 %  \ifnum\ntx@id=16\relax
@@ -641,7 +641,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \newcommand*{\textsfrac}[3][]{%
 \mbox{%
     \ifthenelse{\not\equal{#1}{}}%Test for integer portion [optional #1]
-      {\textlf{#1}\kern.04em}{}%         
+      {\textlf{#1}\kern.04em}{}%
 #2/#3}}
 \fi
 
@@ -680,7 +680,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 \providecommand{\textfrac}[3][]{{%
 \mbox{%
     \ifthenelse{\not\equal{#1}{}}%Test for integer portion [optional #1]
-      {\textlf{#1}\kern.02em}{}%         
+      {\textlf{#1}\kern.02em}{}%
 \ifntx@otftext\addfontfeature{RawFeature=+frac}#2/#3
 \else\textnu{#2}{\normalfont\fontencoding{TS1}\selectfont\char"2F}%
 \textde{#3}\fi}
@@ -696,7 +696,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 	\let\nustyle\sufigures
 	\let\textnu\textsup
 	\let\textsu\textsup
- 
+
 	\def\minlibfamily{MinLibertinusSerif-Inf}
 		\def\infigures{\@nomath\infigures\fontfamily{\minlibfamily}\selectfont}
 
@@ -743,7 +743,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 	\let\nustyle\sufigures
 	\let\textnu\textsup
 	\let\textsu\textsup
- 
+
 	\def\minlibfamily{MinLibertinusSerif-Inf}
 		\def\infigures{\@nomath\infigures\fontfamily{\minlibfamily}\selectfont}
 
@@ -779,7 +779,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 %  \addfontfeatures{VerticalPosition=Denominator}}
 %  \providecommand\infigures{%
 %  \addfontfeatures{VerticalPosition=Inferior}}
-%  
+%
 %  \DeclareTextFontCommand{\textnum}{\nufigures}
 %  \DeclareTextFontCommand{\textde}{\defigures}
 %  \DeclareTextFontCommand{\textinf}{\infigures}
@@ -790,7 +790,7 @@ propmathfigs,curlybraces,cochrho,cochf,alty,alth,liby,nochvw}
 %\else % type1  --we define \text.. by lowering \textsu
 %  \newbox\tx@box
 %  \newcommand*{\textde}[1]{{\setbox0=\hbox{\textsu{#1}}\setbox1=\hbox{\raise -.763ex \box0}\dp1=0pt\ht1=.977ex\box1\relax}}
-% 
+%
 %  \providecommand*\textnum[1]{\raisebox{.507ex}{\textde{#1}}}
 %  \let\textnu\textnum
 %%  \providecommand*\textde[1]{{\setbox0=\hbox{\textsu{#1}}%

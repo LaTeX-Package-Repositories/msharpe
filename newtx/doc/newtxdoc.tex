@@ -1,7 +1,7 @@
 % !TEX TS-program = lualatexmk
 \def\fsc{11pt}
-\documentclass[\fsc]{article} 
-\usepackage[margin=1in]{geometry} 
+\documentclass[\fsc]{article}
+\usepackage[margin=1in]{geometry}
 \usepackage[parfill]{parskip}
 %\pdfmapfile{=newtx.map}
 
@@ -11,7 +11,7 @@
 %\usepackage{pdfx} % v 1.6.4 or higher
 %\InputIfFileExists{glyphtounicode-cmr.tex}{}{}
 %\InputIfFileExists{glyphtounicode-ntx.tex}{}{}
-\usepackage{graphicx} 
+\usepackage{graphicx}
 \usepackage{url}
 \usepackage{trace}
 \usepackage{fonttable}
@@ -52,7 +52,7 @@
 \newtheorem{oldthm}{Theorem}[section]
 \theoremstyle{plain}
 \newtheorem{thm}{Theorem}[section]
-% ed theorem settings 
+% ed theorem settings
 \DeclareMathSymbol{\bbZ}{\mathord}{lettersA}{218}
 \DeclareMathSymbol{\Sumop}{\mathop}{largesymbols}{"50}
 \usepackage{bm}
@@ -106,10 +106,10 @@ or
 \textsc{Changes as of version 1.73}
 \begin{itemize}
 \item
-Superior letters and figures distinct from numerators have been added along with some special features. The text switch \verb|\sustyle| (or \verb|\sufigures|) or the commands \verb|\textsu|, \verb|\textsup|, \verb|\textsups| may be used to invoke ordinary superiors. 
+Superior letters and figures distinct from numerators have been added along with some special features. The text switch \verb|\sustyle| (or \verb|\sufigures|) or the commands \verb|\textsu|, \verb|\textsup|, \verb|\textsups| may be used to invoke ordinary superiors.
 The command \verb|\textsuperscript| is reserved for a form of superiors that respond to adjustments you may specify in the package options, and which are used for footnote marker typesetting: \verb|supscale| rescales them, \verb|supsraised| specifies an amount to move them vertically, and \verb|supLspaced|, \verb|supRspaced| specify additional kerning to be applied at the left and right. These changes are applied in the order: scaling, raising, kerning.  All except \verb|supscale| should be dimensions with units like {\tt em} which will scale properly. Their relative vertical positions stack up like this: X\textinf{12}X\textde{345}X\textnu{678}X\textsu{90}.
  There is also a {\tt supscolor} option that will apply a color specified in a form understood by {\tt xcolor}, like {\tt red!70!black}. \textbf{IMPORTANT: As of version 1.737, the options and code described in this paragraph has been moved to the new completely rewritten  {\tt superiors} package.}
-\item 
+\item
 Version 1.732 introduces some new mathematical glyphs. First,  there are new curly braces invoked by the option {\tt curlybraces} with {\tt height+depth} of 940, 1200, 1800, 2400, 3000 and 3600 em units. Second, there are three new math symbols:
 \begin{itemize}
 \item
@@ -121,7 +121,7 @@ Version 1.732 introduces some new mathematical glyphs. First,  there are new cur
 % \item A word of warning---there is a difference between XeLaTeX and LuaLaTeX that is very irritating. When processing some of the commands where there may be a numeric argument, such as, for example,  \verb|{\addfontfeature{VerticalPosition=Superior}5}|, the output will be as expected with XeLaTeX but not with LuaLaTeX if you have set the document figures to be anything but the default tabular, lining. This happens even though the {\tt sups} table has entries for all other forms ({\tt oldstyle}, {\tt taboldstyle} and {\tt lining}) of main body figures, and the {\tt sups} lookup is ahead of the {\tt lnum}, {\tt tnum}, {\tt onum} and {\tt pnum} lookups. (Similarly for the {\tt subs}, {\tt numr} and {\tt dnom} tables.) The only solution I can see for the moment is to undo any possible figure features other than tabular lining before adding another feature. I've done this in {\tt newtxtext.sty} for the basic commands, like the font switches \verb|\sustyle| and \verb|\infstyle|, and their related commands \verb|\textsu{}| and \verb|\textinf{}|, all of which are safe to use with both XeLaTeX and LuaLaTeX. (Likewise for \verb|\destyle|, \verb|\nustyle| and \verb|\textde{}|, \verb|\textnum{}|.)
 \item Option {\tt scosf}, which specifies oldstyle figure within small caps, has been extended and now works in all LaTeX engines with both the \verb|\scshape| switch and the macro \verb|\textsc{}|.
 \end{itemize}
-\textsc{Very Important:} The math package changed substantially as of version 1.5, changing a number of glyphs, adding an option to reduce the sizes of large operators, and changing the integral signs to a choice of upright and slanted forms, each available in twelve variants. The new options are {\tt upint} (upright integrals) and {\tt smallerops} (smaller large operators.) Some previously available options may no longer have any effect. The changes are described in detail in the section on math mode options. A summary of the changes in version 1.5 is given in  Appendix 1. 
+\textsc{Very Important:} The math package changed substantially as of version 1.5, changing a number of glyphs, adding an option to reduce the sizes of large operators, and changing the integral signs to a choice of upright and slanted forms, each available in twelve variants. The new options are {\tt upint} (upright integrals) and {\tt smallerops} (smaller large operators.) Some previously available options may no longer have any effect. The changes are described in detail in the section on math mode options. A summary of the changes in version 1.5 is given in  Appendix 1.
 
 Version 1.60 likewise has many additions and changes that are summarized in Appendix 2. Most important is that {\tt newtx} is now able to output a PDF/A-1b compliant pdf using {\tt pdflatex}.
 
@@ -133,12 +133,12 @@ Another important change took place in version 1.65, where  {\tt theoremfont} wa
 \item \verb|\pagestyle{headings}| now functions as intended with slanted rather than upright figures in the headers.
 \end{itemize}
 \section{The new {\tt newtx.sty}}
-Versions 1.7--1.71 added the ability to process {\tt.tex} documents with all current LaTeX engines, adding {\tt fontspec} based macros as replacements for macros and options formerly defined for non-unicode {\tt latex} processing as needed for unicode latex processing. A new option, {\tt thmslshape}, instructs {\tt theoremfont} to use slanted rather than italic shape, with upright punctuation, of course. There are some new macros and options that work only under unicode LaTeX. The {\tt newtxtext} package is modified very substantially to work for all latex engines. 
+Versions 1.7--1.71 added the ability to process {\tt.tex} documents with all current LaTeX engines, adding {\tt fontspec} based macros as replacements for macros and options formerly defined for non-unicode {\tt latex} processing as needed for unicode latex processing. A new option, {\tt thmslshape}, instructs {\tt theoremfont} to use slanted rather than italic shape, with upright punctuation, of course. There are some new macros and options that work only under unicode LaTeX. The {\tt newtxtext} package is modified very substantially to work for all latex engines.
 
-Also introduced in 1.7 is {\tt newtx.sty}, which to some extent reduces the (human) memory requirements for loading {\tt newtxtext} and/or {\tt newtxmath} in a way that works with all LaTeX engines. 
+Also introduced in 1.7 is {\tt newtx.sty}, which to some extent reduces the (human) memory requirements for loading {\tt newtxtext} and/or {\tt newtxmath} in a way that works with all LaTeX engines.
 
 \textbf{Basic {\tt newtx} options:}
- 
+
 \begin{itemize}
 %\item
 %{\tt type1text} (or {\tt type1} specifies that text processing should use a type1 package. (The default is to use an otf text package if processing with a unicode engine. With a non-unicode engine, a type1 text package is the default.)
@@ -166,7 +166,7 @@ Supports an arbitrary otf math font with otf text using {\tt TeXGyreTermesX}.
 \end{verbatim}
 \textsc{Notes:}
 \begin{itemize}
-\item Your option list to {\tt newtx[text]} must include {\tt otfmath}, otherwise it will load {\tt newtxmath}. 
+\item Your option list to {\tt newtx[text]} must include {\tt otfmath}, otherwise it will load {\tt newtxmath}.
 \item With {\tt newtx}, you may specify some other otf text fonts.
 \item After loading {\tt newtx} with {\tt otfmath} option, you must load your chosen unicode math package with \verb|\setmathfont{}[]|.
 \item
@@ -183,7 +183,7 @@ Supports specially prepared text font packages with {\tt newtxmath}.
 \begin{verbatim}
 % Without newtx
     \renewcommand*{\rmdefault}{minntx} % loads minimal version of text font
-    % Load tt and sans text fonts for use in \mathtt, \mathsf   
+    % Load tt and sans text fonts for use in \mathtt, \mathsf
     \usepackage[]{newtxmath} % specify math options
     \usepackage[no-math]{fontspec}
     \usepackage{} % the chosen otf text font package, or fontspec \setmainfont, etc
@@ -205,7 +205,7 @@ Supports specially prepared text font packages with {\tt newtxmath}.
 \begin{verbatim}
 % Without newtx
     \renewcommand*{\rmdefault}{minntx}% minimal text family, Roman and Bold for math
-    % Load tt and sans text fonts for use in \mathtt, \mathsf   
+    % Load tt and sans text fonts for use in \mathtt, \mathsf
     \usepackage{newtxmath} % options will be as passed from newtx
     \usepackage{} % the chosen text package
     % should load tt and sans math before math
@@ -257,7 +257,7 @@ Note that with a unicode engine, it is not possible to load a type1 text font pa
 %
 %\begin{itemize}
 %\item
-%{\tt otfmath} changes the code above to 
+%{\tt otfmath} changes the code above to
 %\begin{verbatim}
 %\usepackage{newtxtext}
 %\RequirePackage{fontspec}
@@ -307,7 +307,7 @@ ncf				--> scholaxf
 \end{itemize}
 The sty file {\tt newtx.sty} stores a good deal of information about each of the supported text packages and uses some of this to translate its macros into forms understood by the text package.
 
-How the following line in your preamble is interpreted depends on the LaTeX engine and the options you set. 
+How the following line in your preamble is interpreted depends on the LaTeX engine and the options you set.
 \begin{verbatim}
 \usepackage[libertine,vvarbb]{newtx}
 \end{verbatim}
@@ -355,7 +355,7 @@ Any other scale options other than {\tt  scale[d]}, {\tt textscale[d]} and {\tt 
 
 %When loading {\tt libertine} from {\tt newtx}, as illustrated above, the {\tt newtx} option {\tt scale} (or {\tt scaled}) is mapped to the {\tt libertine} option {\tt llscale} which controls only the libertine serif font. To control the scales for the typewriter and the sans serif components, you need to add options {\tt ScaleTT=} (should be about 85\% of {\tt scale}) and {\tt ScaleSF=}, which  is mapped to the {\tt libertine} option {\tt scale=}, which should be close in value to {\tt scale}
 %
-%For {\tt libertinus}, the option names are a bit different. While {\tt scale} is translated to {\tt ScaleRM}, the scale factor for libertine serif, the scale factors for typewriter and sans serif are {\tt ScaleTT} and {\tt Scale SF}. 
+%For {\tt libertinus}, the option names are a bit different. While {\tt scale} is translated to {\tt ScaleRM}, the scale factor for libertine serif, the scale factors for typewriter and sans serif are {\tt ScaleTT} and {\tt Scale SF}.
 
 The {\tt type1} versions of both {\tt libertine} and {\tt libertinus} do not encode the subscript figures, though the glyphs are available in the {\tt.pfb} and {\tt.otf} files. {\tt Newtx} now includes \{T1, OT1, LY1\} support files for those subscripts and make available the \verb|\textfraction| macro making use of the superior and inferior figures. (This is of course only for non-unicode LaTeX.)
 
@@ -381,9 +381,9 @@ For example:
 \begin{verbatim}
 % !TEX TS-program = xelatex
 \documentclass[11pt,leqno]{article}
-\usepackage[margin=1in]{geometry} 
+\usepackage[margin=1in]{geometry}
 \usepackage[parfill]{parskip}
-\usepackage{graphicx} 
+\usepackage{graphicx}
 \usepackage{url}
 \usepackage{xcolor}
 \usepackage{array,booktabs}
@@ -398,7 +398,7 @@ For example:
 \setotherlanguages{french,russian}
 \usepackage[]{hyperref}
 \end{verbatim}
-If you process with a unicode engine, {\tt fontspec} will be loaded by {\tt newtxtext}, adding the {\tt no-math} option if option {\tt no-math} was specified to {\tt newtxtext} or {\tt newtx}. 
+If you process with a unicode engine, {\tt fontspec} will be loaded by {\tt newtxtext}, adding the {\tt no-math} option if option {\tt no-math} was specified to {\tt newtxtext} or {\tt newtx}.
 \subsection{Notes}
 %\section{Usage with Lua\LaTeX\ and Xe\LaTeX}
 %As far as I can tell, \textsf{newtxmath} works with both, but requires a very specific loading order and choice of options. Briefly,  the math options must all be loaded prior to loading and using {\tt fontspec}. As of version 1.5, {\tt newtxtext} will load fontspec when processing with XeLaTeX or LuaLaTeX unless one or more of the options {\tt nofontspec}, {\tt type1} is specified. (If you specify the option {\tt no-otfmath} to {\tt newtxtext}, it will pass the option {\tt no-math}to the {\tt fontspec} call. This should be done if  {\tt fontspec} will not be expected to load an Opentype package or install  math support using {\tt mathspec}.)
@@ -427,7 +427,7 @@ If you process with a unicode engine, {\tt fontspec} will be loaded by {\tt newt
 %%\textsc{Example II: newtxtext type1 + STIX (Opentype).}
 %%\begin{verbatim}
 %%%\usepackage[greek.polutonico,english]{babel} % if using babel
-%%% next line does not call fontspec, loads newtxtext type1 
+%%% next line does not call fontspec, loads newtxtext type1
 %%\usepackage[type1,theoremfont,trueslanted,largesc,p,osf]{newtxtext}
 %%\usepackage{fontspec}
 %%\usepackage{unicode-math}% can't load type1 math fonts after this
@@ -517,11 +517,11 @@ If you process with a unicode engine, {\tt fontspec} will be loaded by {\tt newt
 %%\begin{verbatim}
 %%\RequirePackage{fontspec}
 %%\end{verbatim}
-%%which would prevent (``option clash'' error) a subsequent 
+%%which would prevent (``option clash'' error) a subsequent
 %%\begin{verbatim}
 %%\usepackage[no-math]{fontspec}
 %%\end{verbatim}
-%%unless suppressed by an appropriate option. E.g., 
+%%unless suppressed by an appropriate option. E.g.,
 %%\begin{verbatim}
 %%\usepackage[type1]{cabin}
 %%\end{verbatim}
@@ -575,8 +575,8 @@ to load the roman and typewriter text fonts at 93\% of normal size, and the sans
 \end{verbatim}
 load roman and typewriter text fonts at 95\% of normal size, and the sans serif (\textsf{Helvetica} clone)  scaled $0.95*0.96$.
 
-The option \texttt{osf} instructs the text fonts to use old-style figures \oldstylenums{1234567890} rather than the default lining figures $1234567890$. As of version $1.23$, {\tt newtxtext} loads initially with lining figures so the math package uses lining figures in math mode. The option {\tt osf} changes the default to old-style figures in text at the very end of the preamble, forcing the use of old-style figures in text, but not math. In earlier versions, it was necessary to run 
-\verb|\useosf| after loading {\tt newtxmath}. This is no longer required. 
+The option \texttt{osf} instructs the text fonts to use old-style figures \oldstylenums{1234567890} rather than the default lining figures $1234567890$. As of version $1.23$, {\tt newtxtext} loads initially with lining figures so the math package uses lining figures in math mode. The option {\tt osf} changes the default to old-style figures in text at the very end of the preamble, forcing the use of old-style figures in text, but not math. In earlier versions, it was necessary to run
+\verb|\useosf| after loading {\tt newtxmath}. This is no longer required.
 
 (New in version $1.65$.) Slanted text is now provided as part of the {\tt newtxtext} package, but requires that you specify the new option {\tt trueslanted}. Without this option, \verb|\textsl| will continue to behave as in earlier versions, outputting italic text with upright punctuation.
 
@@ -619,15 +619,15 @@ As an example of a {\tt theoremstyle} definition,
 Here is a specific example following this pattern, but without {\tt theoremfont}.
 \begin{verbatim}
 \usepackage[LGR,T1]{fontenc} % spell out all text encodings used
-\usepackage[utf8]{inputenc} % 
+\usepackage[utf8]{inputenc} %
 %\usepackage{substitutefont} % now obsolete
 \usepackage[greek.polutoniko,english]{babel}
-\usepackage[largesc,osf]{newtxtext} % 
+\usepackage[largesc,osf]{newtxtext} %
 \usepackage[varqu,varl]{zi4}% inconsolata
 \usepackage[type1]{cabin}% sans serif
 \usepackage[vvarbb]{newtxmath}
 \useosf % use oldstyle figures except in math
-\DeclareFontFamilySubstitution{LGR}{\rmdefault}{Tempora} 
+\DeclareFontFamilySubstitution{LGR}{\rmdefault}{Tempora}
 % use Tempora to render Greek text
 \end{verbatim}
 
@@ -670,7 +670,7 @@ Option \texttt{largesc} changes the small cap glyphs from the default petite cap
 
 Option \texttt{adobesc} is only for those who own licenses for \textsf{Adobe Times Small Caps} and install them into the \texttt{ptmsc} package downloaded from \textsc{ctan}. This option loads \texttt{largesc} and substitutes the Adobe glyphs, where available, including their larger Regular and Bold tabular oldstyle figures.
 
-The {\tt theoremfont} option changes the default font used for the {\tt plain} theoremstyle of {\tt amsthm}, keeping italic text but substituting upright figures and punctuation, and, provided you have loaded {\tt amsthm} before {\tt newtxtext}, it will redefine the plain theoremstyle.  As if version 1.704, you may specify slanted rather than italic for the body font of theorem statements by means of the option {\tt thmslshape}. 
+The {\tt theoremfont} option changes the default font used for the {\tt plain} theoremstyle of {\tt amsthm}, keeping italic text but substituting upright figures and punctuation, and, provided you have loaded {\tt amsthm} before {\tt newtxtext}, it will redefine the plain theoremstyle.  As if version 1.704, you may specify slanted rather than italic for the body font of theorem statements by means of the option {\tt thmslshape}.
 
 For example, with option {\tt theoremfont}, but no {\tt thmslshape}, you get theorem statements like this, with body font in italic with upright figures, punctuation and delimiters:
 %%\end{document}
@@ -679,7 +679,7 @@ For example, with option {\tt theoremfont}, but no {\tt thmslshape}, you get the
 
 \begin{thm}
 This is Theorem Italic:
-%\traceoff 
+%\traceoff
 text numbers are upright---12345; punctuation is in many cases upright (also, parens, braces \{\} and brackets []). What about question marks and exclamations? Also upright! [These fit better with math mode punctuation and figures, like: for all $x\in[0,1]$, let $f(x)\coloneq \exp(\alpha x)$].
 \end{thm}
 Compare this to traditional {\tt plain} theoremstyle with the same text:
@@ -700,9 +700,9 @@ fontdimen4 (interword shrink)  .06em       .1em
 That is, {\tt Termes} has the same normal spacing as {\tt txfonts} but its spacing is more flexible in terms of both stretch and shrink. More frequently than not, a paragraph built with {\tt Termes} will occupy more space than the same built with {\tt txfonts}. For this reason, the package offers some ways to change the spacing parameters. This may be important if you are trying to imitate the pagination of a document built using~{\tt txfonts}.
 
 \textbf{Behavior under [pdf]LaTeX.}\\
-Option {\tt tighter} sets the three fontdimen values to those of {\tt txfonts}.  
+Option {\tt tighter} sets the three fontdimen values to those of {\tt txfonts}.
 
-Option {\tt looser} sets the three fontdimen values to \verb|{.3em,.2em,.1em}| respectively. 
+Option {\tt looser} sets the three fontdimen values to \verb|{.3em,.2em,.1em}| respectively.
 
 If you want full control, the options {\tt spacing, stretch, shrink} allow you to modify one or more of the above fontdimens. For example,
 \begin{verbatim}
@@ -740,7 +740,7 @@ Fontspec  offers the {\tt WordSpace=} option for individual control of the space
 %%\textsc{Example II: newtxtext type1 + STIX (Opentype).}
 %%\begin{verbatim}
 %%%\usepackage[greek.polutonico,english]{babel} % if using babel
-%%% next line does not call fontspec, loads newtxtext type1 
+%%% next line does not call fontspec, loads newtxtext type1
 %%\usepackage[type1,theoremfont,trueslanted,largesc,p,osf]{newtxtext}
 %%\usepackage{fontspec}
 %%\usepackage{unicode-math}% can't load type1 math fonts after this
@@ -830,11 +830,11 @@ Fontspec  offers the {\tt WordSpace=} option for individual control of the space
 %%\begin{verbatim}
 %%\RequirePackage{fontspec}
 %%\end{verbatim}
-%%which would prevent (``option clash'' error) a subsequent 
+%%which would prevent (``option clash'' error) a subsequent
 %%\begin{verbatim}
 %%\usepackage[no-math]{fontspec}
 %%\end{verbatim}
-%%unless suppressed by an appropriate option. E.g., 
+%%unless suppressed by an appropriate option. E.g.,
 %%\begin{verbatim}
 %%\usepackage[type1]{cabin}
 %%\end{verbatim}
@@ -843,7 +843,7 @@ Fontspec  offers the {\tt WordSpace=} option for individual control of the space
 \textsc{Macros and Options Modified in Version 1.7:}
 \begin{itemize}
 \item
-\verb|\textfrac| works more precisely under unicode tex because it is possible to adjust kerning between all characters. The effect should not be very noticeable, at least in regular style. 
+\verb|\textfrac| works more precisely under unicode tex because it is possible to adjust kerning between all characters. The effect should not be very noticeable, at least in regular style.
 \item \verb|\textcircled| is much more capable in opentype LaTeX, using customized letters and figures that are precomposed to allow for custom shaping. The precomposed glyphs in opentype are
 \begin{itemize}
 \item
@@ -863,30 +863,30 @@ Upper and lower case letters in English alphabet: \textcircled{A}\dots\textcircl
 \begin{center}
   \begin{tabular}{@{} lcl @{}}
     \hline
-    Glyph name & glyph & macro\\ 
+    Glyph name & glyph & macro\\
     \hline
-    {\tt uni1E9E} & \symbol{"1E9E} &\verb|\symbol{"1E9E}| or \verb|\SS|\\ 
-    {\tt uni1E9E.ss06} & {\addfontfeature{StylisticSet=6}\symbol{"1E9E}} & \verb|{\addfontfeature{StylisticSet=6}\symbol{"1E9E}}| \\ 
-    {\tt germandbls.sc} & \textsc{\ss} & \verb|{\textsc{\ss}}| \\ 
-    {\tt germandbls.sc.ss06} & {\addfontfeature{StylisticSet=6,RawFeature=+smcp}\ss} & \verb|{\addfontfeature{StylisticSet=6}\textsc{\ss}}| \\ 
+    {\tt uni1E9E} & \symbol{"1E9E} &\verb|\symbol{"1E9E}| or \verb|\SS|\\
+    {\tt uni1E9E.ss06} & {\addfontfeature{StylisticSet=6}\symbol{"1E9E}} & \verb|{\addfontfeature{StylisticSet=6}\symbol{"1E9E}}| \\
+    {\tt germandbls.sc} & \textsc{\ss} & \verb|{\textsc{\ss}}| \\
+    {\tt germandbls.sc.ss06} & {\addfontfeature{StylisticSet=6,RawFeature=+smcp}\ss} & \verb|{\addfontfeature{StylisticSet=6}\textsc{\ss}}| \\
     \hline
   \end{tabular}
-\end{center}  
+\end{center}
 \fi % \ifntx@otftext
 \makeatother
 
 \noindent Effect of choice of {\tt StylisticSet}:
 \makeatletter
 \ifntx@otftext
- 
+
 \begin{center}
   \begin{tabular}{@{} ccccc @{}}
     \hline
-    StylisticSet & \verb|\ss| & \verb|\SS| & \verb|\MakeUppercase{\ss}| & \verb|\textsc{\ss}| \\ 
+    StylisticSet & \verb|\ss| & \verb|\SS| & \verb|\MakeUppercase{\ss}| & \verb|\textsc{\ss}| \\
     \hline
-    None & \ss & \SS & \MakeUppercase{\ss} & \textsc{\ss}\\ 
-    
-    =6 & {\addfontfeature{StylisticSet=6}\ss} & {\addfontfeature{StylisticSet=6}\SS} & {\addfontfeature{StylisticSet=6}\MakeUppercase{\ss}} & {\addfontfeature{StylisticSet=6}\textsc{\ss}}\\ 
+    None & \ss & \SS & \MakeUppercase{\ss} & \textsc{\ss}\\
+
+    =6 & {\addfontfeature{StylisticSet=6}\ss} & {\addfontfeature{StylisticSet=6}\SS} & {\addfontfeature{StylisticSet=6}\MakeUppercase{\ss}} & {\addfontfeature{StylisticSet=6}\textsc{\ss}}\\
     \hline
   \end{tabular}
 \end{center}
@@ -905,23 +905,23 @@ loads the math part of the {\tt txfonts} (with revised metrics and additional gl
 \[\int\quad\oint\quad\iint\quad\iiint\quad\iiiint\quad\oiint\quad\oiiint\quad\varointclockwise\quad\ointctrclockwise\quad\fint\quad\sumint\quad\sqint\]
 named respectively
 \begin{verbatim}
-\int \oint \iint \iiint \iiiint \oiint 
+\int \oint \iint \iiint \iiiint \oiint
 \oiiint \varointclockwise \ointctrclockwise \fint \sumint \sqint
 \end{verbatim}
 The three sizes of the upright integrals look like:
 \begin{center}
   \begin{tabular}{@{} cl @{}}
     \hline
-    Glyph & Command\\ 
+    Glyph & Command\\
     \hline
-    $\smallintup$ & \verb|\smallint[up]|\\ 
-    $\intup$ & \verb|\int[up]|  \\ 
-    $\displaystyle{\intup}$ & \verb|\displaystyle{\int[up]}|\\ 
+    $\smallintup$ & \verb|\smallint[up]|\\
+    $\intup$ & \verb|\int[up]|  \\
+    $\displaystyle{\intup}$ & \verb|\displaystyle{\int[up]}|\\
     \hline
   \end{tabular}
 \end{center}
 Note that the suffix {\tt up} is not required unless the document's integral style is slanted. You may find the \verb|\smallint| is useful for inline math mode when it is important not to change the line spacing.
-\item {\tt smallerops} (new as of version 1.5) causes big operators other than integrals to render up to 20\% less tall, so that displayed formulas may occupy less vertical space. For example, in the following display, the first operator is the usual \verb|\sum|, the second is what you would get with {\tt smallerops}, the third is \verb|\sum| and the fourth is \verb|\smallsum|, the latter being used mainly with inline math. 
+\item {\tt smallerops} (new as of version 1.5) causes big operators other than integrals to render up to 20\% less tall, so that displayed formulas may occupy less vertical space. For example, in the following display, the first operator is the usual \verb|\sum|, the second is what you would get with {\tt smallerops}, the third is \verb|\sum| and the fourth is \verb|\smallsum|, the latter being used mainly with inline math.
 \[\sum \Sumop \sum \smallsum\]
 Similarly, there are \verb|\smallprod| and \verb|\smallcoprod| which, along with \verb|\smallsum|, are of class {\tt mathop}, unlike their Greek letter equivalents.
 \item (New as of version 1.5.) Two macros allow you to change {\tt fontdimen} values in math mode: \verb|\setSYdimens| and \verb|\setEXdimens|, which allow you to change the {\tt fontdimen} parameters for the {\tt symbol} and {\tt extension} fonts respectively. They may be used only in your preamble. Their arguments can be any valid \TeX\ commands to change {\tt fontdimen} values. For example:
@@ -963,7 +963,7 @@ Option {\tt cochf} replaces the default short math italic f with the long italic
 \item
 {\tt cmintegrals} instructs \textsf{newtxmath} to load a thicker version of the Computer Modern integral in place of the \textsf{newtxmath} default---the txfonts integral (identical to the integral in the Wolfram fonts), which is not to everyone's taste---a consequence is that none of the special forms of \textsf{txfonts} integrals are available;
 \textbf{as of version 1.5, this option does nothing, as the new default is slanted integrals.}
-\item 
+\item
 % The next line is no longer needed, as newtxmath Requires it
 %\usepackage{amsmath}% loads amstext, amsbsy, amsopn but not amssymb
 \verb|\usepackage{newtxmath}|
@@ -973,7 +973,7 @@ requires  {\tt amsmath}---there is no need to load it separately.
 %%\usepackage{amsmath} % no longer needed
 %\usepackage[cmintegrals]{newtxmath}
 %\end{verbatim}
-%allows you to use the forms \verb|\iint|, \verb|\iiint|, \verb|\iiiint| and \verb|\idotsint| defined in {\tt amsmath}, but using the pumped-up Computer Modern integral loaded by {\tt newtxmath}. 
+%allows you to use the forms \verb|\iint|, \verb|\iiint|, \verb|\iiiint| and \verb|\idotsint| defined in {\tt amsmath}, but using the pumped-up Computer Modern integral loaded by {\tt newtxmath}.
 \item If you wish to use \verb|\usepackage{amsthm}|, place it before loading {\tt newtxmath} or the result will  be
 \begin{verbatim}
 ! LaTeX Error: Command \openbox already defined.
@@ -993,7 +993,7 @@ You may avoid the loss of accented characters in operator names in several ways.
 making use of  the {\tt amsmath} \verb|\text| macro, which gives you proper scaling in scriptstyle and scriptscriptstyle as well.
 
 \item {\tt nosymbolsc} causes the package to not load the {\tt symbolsC} fonts, saving  a math family. (This font contains mostly exotic symbols, along with some very useful, commonly used symbols like \verb|\coloneq| $\coloneq$, \verb|\eqcolon| $\eqcolon$, \verb|\notin| $\notin$, \verb|\notni| $\notni$, \verb|\neq| $\neq$, \verb|\nsubset| $\nsubset$ and \verb|\nsupset| $\nsupset$, but these have been moved (virtually) to {\tt lettersA} so they may continue to be used even if you use the option {\tt nosymbolsc}.) If this option is selected, then, as of version 1.53, new definitions are made for the missing negated symbols. The package {\tt centernot} is now required.
-%\item {\tt amssymbols} (the default) and {\tt noamssymbols} determine whether the {\tt txfonts} versions of the \textsc{ams} symbols ({\tt AMSm}) are loaded---if so, they override previous settings in {\tt amsmath}. If you use the option {\tt noamssymbols}, then \verb|\mathbb{}| is set to mean the same as \verb|\varmathbb{}|. (One advantage of {\tt noamssymbols} is that you save two of your precious math families for other purposes, such as setting a couple of external math alphabets by means of the \textsf{mathalfa} package.) \textbf{Important note:} if you load an AMS class, like {\tt amsart}, then some trickery will be involved. From 2018 onward, the AMS classes {\tt noamsfonts}  prevents the loading of {\tt AMSa} and {\tt AMSb}, which waste two slots. 
+%\item {\tt amssymbols} (the default) and {\tt noamssymbols} determine whether the {\tt txfonts} versions of the \textsc{ams} symbols ({\tt AMSm}) are loaded---if so, they override previous settings in {\tt amsmath}. If you use the option {\tt noamssymbols}, then \verb|\mathbb{}| is set to mean the same as \verb|\varmathbb{}|. (One advantage of {\tt noamssymbols} is that you save two of your precious math families for other purposes, such as setting a couple of external math alphabets by means of the \textsf{mathalfa} package.) \textbf{Important note:} if you load an AMS class, like {\tt amsart}, then some trickery will be involved. From 2018 onward, the AMS classes {\tt noamsfonts}  prevents the loading of {\tt AMSa} and {\tt AMSb}, which waste two slots.
 %The following workaround seems like a reasonable stopgap until then.
 %\begin{verbatim}
 %\def\symAMSb{5}
@@ -1012,12 +1012,12 @@ making use of  the {\tt amsmath} \verb|\text| macro, which gives you proper scal
 \item The new macros \verb|\overgroup|, \verb|\undergroup|, \verb|\overgroupra|, \verb|\overgroupla|, \verb|\undergroupra| and \verb|\undergroupla| are intended as replacements for the \verb|\wideparen| and related macros from the \textsf{yhmath} and \textsf{fourier} packages. In fact, \verb|\overgroup| and \verb|\undergroup| are variants of the existing macros \verb|\overbrace| and \verb|\underbrace|, while the suffixes {\tt ra} and {\tt la} signify right arrow and left arrow respectively. The macro \verb|\widering| places a ring centered over an \verb|\overgroup|, not dissimilar from its use in {\tt yhmath}. Example:
 \begin{verbatim}
 \[\overgroup{ABC}\quad\overgroupra{ABC}\quad\undergroup{ABC}\quad
-\undergroupla{ABC}\quad \widering{ABCD}\] 
+\undergroupla{ABC}\quad \widering{ABCD}\]
 \end{verbatim}
 gives
-\[\overgroup{ABC}\quad\overgroupra{ABC}\quad\undergroup{ABC}\quad\undergroupla{ABC}\quad\widering{ABCD}\] 
+\[\overgroup{ABC}\quad\overgroupra{ABC}\quad\undergroup{ABC}\quad\undergroupla{ABC}\quad\widering{ABCD}\]
 \end{itemize}
-\item As of version $1.23$, the package contains new math accents \verb|\widearc| and \verb|\wideOarc| similar in effect to those from \textsf{fourier} and \textsf{kpfonts}. Example: 
+\item As of version $1.23$, the package contains new math accents \verb|\widearc| and \verb|\wideOarc| similar in effect to those from \textsf{fourier} and \textsf{kpfonts}. Example:
 \begin{verbatim}
 \[\widearc{BC}\quad\widearc{ABC}\quad\widearc{ABCD}\quad
 \wideOarc{BC}\quad\wideOarc{ABC}\quad\wideOarc{ABCD}\]
@@ -1026,12 +1026,12 @@ gives
 \[\widearc{BC}\quad\widearc{ABC}\quad\widearc{ABCD}\quad
 \wideOarc{BC}\quad\wideOarc{ABC}\quad\wideOarc{ABCD}\]
 %\item {largelibfigs} has effect only if the libertine option is selected---with this option, full-sized figures are substituted in math mode for the default Libertine figures, which are about 8\% below Libertine's Capheight.
-\item The option {\tt timesmathacc} changes the default selection of math accents from the Roman text font, forcing the use of the heavier Times accents. (Libertine has much lighter accents which can seem to almost disappear under some conditions.) 
+\item The option {\tt timesmathacc} changes the default selection of math accents from the Roman text font, forcing the use of the heavier Times accents. (Libertine has much lighter accents which can seem to almost disappear under some conditions.)
 \end{itemize}
 \bigskip
 
 \subsection{Bold Math Italic macros}
-It can be a little awkward to specify bold math italic letters without using the \texttt{bm} package, which may have some unintended consequences for some users. The option \texttt{useBImacros} enables the definitions of macros of the form \verb|\BIA|---\verb|\BIz| that may be used instead, all based on the macro 
+It can be a little awkward to specify bold math italic letters without using the \texttt{bm} package, which may have some unintended consequences for some users. The option \texttt{useBImacros} enables the definitions of macros of the form \verb|\BIA|---\verb|\BIz| that may be used instead, all based on the macro
 \begin{verbatim}
 \DeclareRobustCommand{\BI@}[1]{%
 \begingroup\text{\mathversion{bold}$#1$}\endgroup}
@@ -1074,11 +1074,11 @@ so that \verb|\BIA| works as expected in all math styles (display, text, script,
 %\begin{verbatim}
 %\RequirePackage{fontspec}
 %\end{verbatim}
-%which would prevent (``option clash'' error) a subsequent 
+%which would prevent (``option clash'' error) a subsequent
 %\begin{verbatim}
 %\usepackage[no-math]{fontspec}
 %\end{verbatim}
-%unless suppressed by an appropriate option. E.g., 
+%unless suppressed by an appropriate option. E.g.,
 %\begin{verbatim}
 %\usepackage[type1]{cabin}
 %\end{verbatim}
@@ -1104,7 +1104,7 @@ so that \verb|\BIA| works as expected in all math styles (display, text, script,
 %\usepackage{libertine}
 %%\usepackage[osf,semibold]{libertine} for osf in text, semibold as bold
 %\end{verbatim}
-%The next example is similar, but in math mode, numbers, basic symbols, operator names, \verb|\mathrm| and \verb|\mathbf| will render with {\tt fbb-LF}, though  math italic and math Greek letters will be from {\tt libertine}. (Note that one specifies the encoding and redefines \verb|\rmdefault|. For reasons I don't yet understand, it may not work to load the font package---i.e., don't substitute \verb|\usepackage{fbb}|, as that will mess up bold in the libertine text package.) 
+%The next example is similar, but in math mode, numbers, basic symbols, operator names, \verb|\mathrm| and \verb|\mathbf| will render with {\tt fbb-LF}, though  math italic and math Greek letters will be from {\tt libertine}. (Note that one specifies the encoding and redefines \verb|\rmdefault|. For reasons I don't yet understand, it may not work to load the font package---i.e., don't substitute \verb|\usepackage{fbb}|, as that will mess up bold in the libertine text package.)
 %
 %\textsc{Example 4:}
 %\begin{verbatim}
@@ -1130,12 +1130,12 @@ Prior to version 1.5, several math glyphs had alternate forms:
 \begin{center}
   \begin{tabular}{@{} llll @{}}
     \hline
-    Command & Result &  Alternate Commands & Alternate Forms\\ 
+    Command & Result &  Alternate Commands & Alternate Forms\\
     \hline
-    \verb|\emptyset| & $\emptyset$ & \verb|\varnothing, \emptysetAlt|& $\varnothing, \emptysetAlt$ \\ 
-    \verb|\forall| & $\forall$ & \verb|\forallAlt| & $\forallAlt$ \\ 
-    \verb|\exists| & $\exists$ & \verb|\existsAlt| & $\existsAlt$ \\ 
-    \verb|\nexists| & $\nexists$ & \verb|\nexistsAlt| & $\nexistsAlt$ \\ 
+    \verb|\emptyset| & $\emptyset$ & \verb|\varnothing, \emptysetAlt|& $\varnothing, \emptysetAlt$ \\
+    \verb|\forall| & $\forall$ & \verb|\forallAlt| & $\forallAlt$ \\
+    \verb|\exists| & $\exists$ & \verb|\existsAlt| & $\existsAlt$ \\
+    \verb|\nexists| & $\nexists$ & \verb|\nexistsAlt| & $\nexistsAlt$ \\
     \hline
   \end{tabular}
 \end{center}
@@ -1151,7 +1151,7 @@ The {\tt newtxmath} package now contains a \verb|\RequirePackage{amsmath}|, as i
 \begin{verbatim}
 \usepackage{newtxtext}
 ...
-\usepackage{amsmath} 
+\usepackage{amsmath}
 \usepackage{amsthm}
 \usepackage{newtxmath}
 \end{verbatim}
@@ -1200,7 +1200,7 @@ Math font packages in \LaTeX\ are susceptible to the ``Too many math alphabets''
 \end{verbatim}
 \textsc{Notes:}
 \begin{itemize}
-\item If using one of the AMS classes (e.g., {\tt amsart}, {\tt amsbook}), you can save two or more math families by adding the option {\tt noamsfonts} in your \verb|\documentclass| call. As of early 2018, This works only with the most recent versions the AMS classes available in both TexLive and MiKTeX. 
+\item If using one of the AMS classes (e.g., {\tt amsart}, {\tt amsbook}), you can save two or more math families by adding the option {\tt noamsfonts} in your \verb|\documentclass| call. As of early 2018, This works only with the most recent versions the AMS classes available in both TexLive and MiKTeX.
 \item
 The {\tt operators} font is essentially the Roman text font, used for names of operators and as the target for \verb|\mathrm|---its bold version is used as the target for \verb|\mathbf|;
 \item {\tt operators} is defined to be the OT$1$ encoded version of the text font in cases where that version is known to contain upright uppercase Greek letters in its first eleven slots---eg, newtxtext, libertine.
@@ -1209,7 +1209,7 @@ The {\tt operators} font is essentially the Roman text font, used for names of o
 \item same with an external Fraktur, Blackboard Bold or Script glyphs;
 \item if you run out of math alphabets, look first to dropping {\tt AMSm}  as well as {\tt symbolsC}, which can save you at least two slots;
 \item the {\tt bm} package can cost you several slots, even if you make no use of the bold families it adds;
-\item if space is tight, do not call bold versions of the fonts listed above where the bold version is not already loaded, to avoid loading a new mathgroup; 
+\item if space is tight, do not call bold versions of the fonts listed above where the bold version is not already loaded, to avoid loading a new mathgroup;
 \item if you absolutely need a letter (not a math symbol) from some math font that would normally cost you another mathgroup, you might consider using as if it were text, with something like
 \begin{verbatim}
 \mbox{{\usefont{U}{ntxmia}{b}{n}X}}
@@ -1230,17 +1230,17 @@ The text glyphs dotlessi (\verb|\i|) and dotlessj (\verb|\j|) are rarely needed 
 \begin{center}
   \begin{tabular}{@{} llll @{}}
     \hline
-    Type & Weight & Command & Result \\ 
+    Type & Weight & Command & Result \\
     \hline
-    Math Italic & Regular & \verb|$\hat{\imath}$| & $\hat{\imath}$ \\ 
-    Math Italic & Bold & \verb|$\bm{\hat{\imath}}$| & $\bm{\hat{\imath}}$ \\ 
-    Roman & Regular & \verb|$\hat{\textrm{\i}}$| & $\hat{\textrm{\i}}$\\ 
-    Roman & Bold & \verb|$\bm{\hat{\textbf{\i}}}$| & $\bm{\hat{\textbf{\i}}}$\\ 
+    Math Italic & Regular & \verb|$\hat{\imath}$| & $\hat{\imath}$ \\
+    Math Italic & Bold & \verb|$\bm{\hat{\imath}}$| & $\bm{\hat{\imath}}$ \\
+    Roman & Regular & \verb|$\hat{\textrm{\i}}$| & $\hat{\textrm{\i}}$\\
+    Roman & Bold & \verb|$\bm{\hat{\textbf{\i}}}$| & $\bm{\hat{\textbf{\i}}}$\\
     \hline
   \end{tabular}
 \end{center}
 
-In math, bold roman characters are often used to indicate vector quantities, and for this one uses constructions like 
+In math, bold roman characters are often used to indicate vector quantities, and for this one uses constructions like
 \begin{itemize}
 \item
 \verb|$\mathbf{x}$| produces $\mathbf{x}$;
@@ -1281,28 +1281,28 @@ In the \TeX\ world, Blackboard Bold appeared first in the {\tt amstex} package, 
 
 In the original {\tt txfonts}, the \textsf{AMSadd} fonts \verb|msam*| and \verb|msbm*| were replaced by {\tt AMSa} and {\tt AMSb}, with vertical positions and line widths appropriate to Times, each available in regular and bold. (\textsc{Cost}=$2$.) In the {\tt newtx} package, these two seven bit fonts are replaced by one eight bit font. (\textsc{Cost}=$1$.) In the sequel, this will be called \textsf{TXAMSadd}. The Gothic and Blackboard Bold alphabets they contain were not substantially heavier than those in the \textsf{AMSadd} fonts, but the shapes were somewhat different. For example, Blackboard Bold A in the original AMS additions and in the original {\tt txfonts} look as followed, scaled up by a factor of five:\\
 \scalebox{5}{\hbox{\fAMSb\char65 }} {\scalefont{5}{$\mathbb{A}$}}\\
-In both, there are areas of the glyphs where the narrow gaps between the outlines do not render well at normal text sizes, making for uneven gray blotched areas. In my opinion, neither is good for high quality work. Technically, both work work well with respect to \verb|hyperref| and the macros \verb|\bm|, \verb|\boldmath|  and \verb|\boldsymbol|. 
+In both, there are areas of the glyphs where the narrow gaps between the outlines do not render well at normal text sizes, making for uneven gray blotched areas. In my opinion, neither is good for high quality work. Technically, both work work well with respect to \verb|hyperref| and the macros \verb|\bm|, \verb|\boldmath|  and \verb|\boldsymbol|.
 
 The following describe a number of common scenarios relative to the AMS font symbols and show how to minimize additional \textsc{Cost}.
 \begin{itemize}
 \item
-\textbf{I need neither \textsf{AMSadd} nor \textsf{TXAMSadd}:} 
+\textbf{I need neither \textsf{AMSadd} nor \textsf{TXAMSadd}:}
 \begin{itemize}
 \item
 Do not load {\tt amssymb}, otherwise \textsf{AMSadd} will be loaded.
 \item When loading {\tt newtxmath}, include the option {\tt noamssymbols} to prevent \textsf{TXAMSadd} from loading.
-\item If you use one of the AMS classes ({\tt amsart}, {\tt amsbook}, {\tt amsreport}), the default is for that class to load {\tt amsfonts}, but there is a class option {\tt noamsfonts} to prevent this. 
+\item If you use one of the AMS classes ({\tt amsart}, {\tt amsbook}, {\tt amsreport}), the default is for that class to load {\tt amsfonts}, but there is a class option {\tt noamsfonts} to prevent this.
 \end{itemize}
 \item
-\textbf{I want to use \textsf{TXAMSadd}, not \textsf{AMSadd}:} 
+\textbf{I want to use \textsf{TXAMSadd}, not \textsf{AMSadd}:}
 \begin{itemize}
 \item
 Do not load {\tt amssymb}, otherwise \textsf{AMSadd} will be loaded uselessly, additional \textsc{Cost}=$2$.
 \item When loading {\tt newtxmath}, do not include the option {\tt noamssymbols}, so that \textsf{TXAMSadd} will load.
-\item If you use one of the AMS classes ({\tt amsart}, {\tt amsbook}, {\tt amsreport}), include the class option {\tt noamsfonts} to prevent \textsf{AMSadd} from loading. 
+\item If you use one of the AMS classes ({\tt amsart}, {\tt amsbook}, {\tt amsreport}), include the class option {\tt noamsfonts} to prevent \textsf{AMSadd} from loading.
 \end{itemize}
 \item
-\textbf{I want to use \textsf{AMSadd}, not \textsf{TXAMSadd}:} 
+\textbf{I want to use \textsf{AMSadd}, not \textsf{TXAMSadd}:}
 \begin{itemize}
 \item If you use one of the AMS classes ({\tt amsart}, {\tt amsbook}, {\tt amsreport}), do not include the class option {\tt noamsfonts} that prevents \textsf{AMSadd} from loading. Otherwise, load {\tt amssymb}.
 \item When loading {\tt newtxmath}, include the option {\tt noamssymbols}, so that \textsf{TXAMSadd} will {\bf NOT} load.
@@ -1324,7 +1324,7 @@ Do not load {\tt amssymb}, otherwise \textsf{AMSadd} will be loaded uselessly, a
 
 Newtxmath now has three built-in blackboard bold alphabets, along with package options and macros to call them. In summary:
 \begin{itemize}
-\item In the absence of one of the options {\tt varbb}, {\tt vvarbb}, and assuming you did not block loading of both \textsf{AMSadd} and \textsf{TXAMSadd}, \verb|\mathbb| will use the alphabet described in the preceding paragraphs, otherwise it will use the alphabet described in the following item. 
+\item In the absence of one of the options {\tt varbb}, {\tt vvarbb}, and assuming you did not block loading of both \textsf{AMSadd} and \textsf{TXAMSadd}, \verb|\mathbb| will use the alphabet described in the preceding paragraphs, otherwise it will use the alphabet described in the following item.
 \item
 The second possible alphabet may be specified by  the option {\tt varbb}, looking like $\varmathbb{ABC...k}$. It does cooperate with the bolding macro \verb|\bm| and with \verb|hyperref| but, in my opinion, it has appearance problems. It has all uppercase letters, but in versions of {\tt newtx} up to $1.640$, its only lowercase glyph is $\varmathbb{k}$. As of version $1.641$, there is a full lowercase plus \verb|\imath| and \verb|\jmath|. The bold version is identical to the regular version.
 \item
@@ -1336,7 +1336,7 @@ The third possibility is specified by  the option {\tt vvarbb}, looking like $\v
 \begin{center}
   \begin{tabular}{@{} lll @{}}
     \toprule
-      Old name & New name & Glyph \\ 
+      Old name & New name & Glyph \\
      \verb|\imathbb|&\verb|\bbdotlessi|&$\bbdotlessi$\\
      \verb|\jmathbb|&\verb|\bbdotlessj|&$\bbdotlessj$\\
      \verb|\imathfrak|&\verb|\frakdotlessi|&$\frakdotlessi$\\
@@ -1351,21 +1351,21 @@ One interesting feature of the third Blackboard Bold alphabet is that it contain
 \begin{center}
   \begin{tabular}{@{} llll @{}}
     \toprule
-     & Regular & Bold & Remarks \\ 
+     & Regular & Bold & Remarks \\
     \midrule
-Default  & \verb|$\mathbb{R}$| $\mathbb{R}$& \verb|$\bm{\mathbb{R}}$| $\bm{\mathbb{R}}$& Bold has more interior space\\ 
-  & \verb|$\mathbb{R}$| $\mathbb{R}$& \verb|{\boldmath$\mathbb{R}$}| {\boldmath$\mathbb{R}$} & Also ``bold''\\ 
-Variant 1     & \verb|$\varmathbb{R}$| $\varmathbb{R}$ & \verb|$\bm{\varmathbb{R}}$|$\bm{\varmathbb{R}}$ & Bold glyphs same as regular \\ 
-$\dots$or     & \verb|$\vmathbb{R}$| $\vmathbb{R}$ &  \\ 
+Default  & \verb|$\mathbb{R}$| $\mathbb{R}$& \verb|$\bm{\mathbb{R}}$| $\bm{\mathbb{R}}$& Bold has more interior space\\
+  & \verb|$\mathbb{R}$| $\mathbb{R}$& \verb|{\boldmath$\mathbb{R}$}| {\boldmath$\mathbb{R}$} & Also ``bold''\\
+Variant 1     & \verb|$\varmathbb{R}$| $\varmathbb{R}$ & \verb|$\bm{\varmathbb{R}}$|$\bm{\varmathbb{R}}$ & Bold glyphs same as regular \\
+$\dots$or     & \verb|$\vmathbb{R}$| $\vmathbb{R}$ &  \\
 & \verb|$\varmathbb{2}$| $\varmathbb{2}$ & \verb|$\bm{\varmathbb{2}}$| $\bm{\varmathbb{2}}$ & Bold digits are now bolder \\
- Variant 2 & \verb|$\vvmathbb{R}$| $\vvmathbb{R}$& \verb|$\bm{\vvmathbb{R}}$| $\bm{\vvmathbb{R}}$ & Truly bold! \\ 
-  & \verb|$\vvmathbb{1}$| $\vvmathbb{1}$& \verb|$\bm{\vvmathbb{1}}$| $\bm{\vvmathbb{1}}$ &  \\ 
- & \verb|$\vvmathbb{\Gamma}$| $\vvmathbb{\Gamma}$& \verb|$\bm{\vvmathbb{\Gamma}}$| $\bm{\vvmathbb{\Gamma}}$ & Also $\vvmathbb{\gamma}$, $\vvmathbb{\Pi}$, $\vvmathbb{\pi}$ \\ 
-%     & $\bm{\mathbb{AB}}$  & $\bm{\vmathbb{A}\vmathbb{B}}$ & $\bm{\vvmathbb{A}\vvmathbb{B}}$ \\ 
+ Variant 2 & \verb|$\vvmathbb{R}$| $\vvmathbb{R}$& \verb|$\bm{\vvmathbb{R}}$| $\bm{\vvmathbb{R}}$ & Truly bold! \\
+  & \verb|$\vvmathbb{1}$| $\vvmathbb{1}$& \verb|$\bm{\vvmathbb{1}}$| $\bm{\vvmathbb{1}}$ &  \\
+ & \verb|$\vvmathbb{\Gamma}$| $\vvmathbb{\Gamma}$& \verb|$\bm{\vvmathbb{\Gamma}}$| $\bm{\vvmathbb{\Gamma}}$ & Also $\vvmathbb{\gamma}$, $\vvmathbb{\Pi}$, $\vvmathbb{\pi}$ \\
+%     & $\bm{\mathbb{AB}}$  & $\bm{\vmathbb{A}\vmathbb{B}}$ & $\bm{\vvmathbb{A}\vvmathbb{B}}$ \\
     \bottomrule
   \end{tabular}
 \end{center}
-The macros \verb|\varmathbb| and \verb|\vvarmathbb| have been substantially rewritten as of version 1.640. Both accept strings as arguments rather than just single characters, and pass through characters not in the Blackboard Bold alphabet. 
+The macros \verb|\varmathbb| and \verb|\vvarmathbb| have been substantially rewritten as of version 1.640. Both accept strings as arguments rather than just single characters, and pass through characters not in the Blackboard Bold alphabet.
 
 Revision 1.640 makes a symbol definition for every Blackboard Bold glyph, like
 \begin{verbatim}
@@ -1492,19 +1492,19 @@ Good match between text and math size and weight, though the summation symbol (f
 The font files {\tt ntxexmods.pfb} and {\tt ntxbexmods.pfb} were derived from {\tt cmex10.pfb} by FontForgery, thickening the Computer Modern braces to match the weight of the \textsf{txfonts} braces. The pair {\tt ntxexb.pfb} and {\tt ntxbexb.pfb} were similarly derived from {\tt cmsy7.pfb} and {\tt cmex10.pfb} to produce more braces and matching integral signs based on Computer Modern. The {\tt.tfm} files {\tt rtx[b]mio.tfm} are simply unslanted versions of {\tt rtxmi}, from which we construct upright partial derivative symbols.
 The last two entries provide us with a way to access custom-encoded versions of {\tt fxlri.pfb} and {\tt fxlbi.map} in order to access some of the unencoded alternate characters---eg, Greek letters, {\tt J.alt} and {\tt v.alt}. The font file \textsf{LibertineTheta-Regular.pfb} was created from the Theta symbol in {\tt fxlri.pfb}, which requires some FontForge help to look correct.
 
-This version contains optical versions of the math italic and symbol fonts at 7\texttt{pt} and 5\texttt{pt}, allowing better rendering in \verb|\scriptstyle| and \verb|\scriptscriptstyle|. 
+This version contains optical versions of the math italic and symbol fonts at 7\texttt{pt} and 5\texttt{pt}, allowing better rendering in \verb|\scriptstyle| and \verb|\scriptscriptstyle|.
 %\newpage
 \section{Changed Math Font Tables}
 \subsection{letters}
 \fonttable{ntxmi}
-\newpage  
+\newpage
 \subsection{lettersA}
 \fonttable{ntxmia}
-\newpage  
+\newpage
 \subsection{symbols}
 \fonttable{ntxsy}
-%\newpage 
- 
+%\newpage
+
 \subsection{A sample newtx-subs.tex}
 You may either copy the entire block below, starting with the line \verb|\begin{...| and ending after the line beginning \verb|\end{|
 and pasting it into the top of your document before the \verb|\documentclass...| line, which will allow for easy editing and will write the file to the same folder as your document, or make your own file, omitting those outer two lines.
@@ -1535,8 +1535,8 @@ As {\tt ebgaramond} has an x-height considerably smaller than {\tt newtx}, some 
 
 \textsc{Example preamble not using newtx:}
 \begin{verbatim}
-\usepackage[lining,semibold,scaled=1.05]{ebgaramond} 
-% Latex BOLD renders with ebgaramond semibold 
+\usepackage[lining,semibold,scaled=1.05]{ebgaramond}
+% Latex BOLD renders with ebgaramond semibold
 \usepackage[T1]{fontenc} % best for Western European languages
 \usepackage[varqu,varl]{inconsolata}% a typewriter font for \mathtt
 \usepackage{amsmath}% must be loaded before amsthm, if using
@@ -1560,26 +1560,26 @@ The names of some math characters containing a colon had become inconsistent wit
 \begin{center}Math colon symbols in newtxmath and mathtools (MT)\\ \vspace{6pt}
   \begin{tabular}{@{} ccccccc @{}}
     \toprule
-    Symbol &  u+ & unicode-math & txfonts &  legacy newtx & legacy MT & newtx/MT \\ 
+    Symbol &  u+ & unicode-math & txfonts &  legacy newtx & legacy MT & newtx/MT \\
     \midrule
-    $\colonapprox$ &  • & • & \verb|\colonapprox| & \verb|\colonapprox| & \verb|\colonapprox| & \verb|\colonapprox| \\ 
-     $\colonsim$ &  • & •  & \verb|\colonsim| &  \verb|\colonsim| & \verb|\colonsim| & \verb|\colonsim|  \\ 
-    $\Colonapprox$ &  • & • & \verb|\Colonapprox| &  \verb|\Colonapprox| & \verb|\Colonapprox| & \verb|\Colonapprox| \\ 
-    $\Colonsim$ &  • & •  & \verb|\Colonsim| & \verb|\Colonsim| &  \verb|\Colonsim| & \verb|\Colonsim| \\ 
-    $\coloneq$ &  2254 & \verb|\coloneq|  &\verb|\coloneqq| & \verb|\coloneq| & \verb|\coloneqq| & \verb|\coloneq| \\ 
-    $\eqcolon$ &  2255 & \verb|\eqcolon|  &\verb|\eqqcolon| &  \verb|\eqcolon| & \verb|\eqqcolon| & \verb|\eqcolon| \\ 
-    $\colondash$ &  • & •  &\verb|\coloneq| & • &  \verb|\coloneq| & \verb|\colondash| \\ 
-    $\dashcolon$ &  2239 & \verb|\dashcolon|  &\verb|\eqcolon| &  • & \verb|\eqcolon| & \verb|\dashcolon| \\ 
-    $\Coloneq$ &  2A74 & \verb|\Coloneq|  & \verb|\Coloneqq| & \verb|\Coloneqq| & \verb|\Coloneqq| & \verb|\Coloneq| \\ 
-    $\Eqcolon$ &  • & •  &\verb|\Eqqcolon| &  \verb|\Eqqcolon| & \verb|\Eqqcolon| & \verb|\Eqcolon| \\ 
-    $\Colondash$ &  • & •  & \verb|\Coloneq| & \verb|\Coloneq| & \verb|\Coloneq| & \verb|\Colondash| \\ 
-    $\Dashcolon$ &  • & •  & \verb|\Eqcolon| & \verb|\Eqcolon| & \verb|\Eqcolon| & \verb|\Dashcolon| \\ 
+    $\colonapprox$ &  • & • & \verb|\colonapprox| & \verb|\colonapprox| & \verb|\colonapprox| & \verb|\colonapprox| \\
+     $\colonsim$ &  • & •  & \verb|\colonsim| &  \verb|\colonsim| & \verb|\colonsim| & \verb|\colonsim|  \\
+    $\Colonapprox$ &  • & • & \verb|\Colonapprox| &  \verb|\Colonapprox| & \verb|\Colonapprox| & \verb|\Colonapprox| \\
+    $\Colonsim$ &  • & •  & \verb|\Colonsim| & \verb|\Colonsim| &  \verb|\Colonsim| & \verb|\Colonsim| \\
+    $\coloneq$ &  2254 & \verb|\coloneq|  &\verb|\coloneqq| & \verb|\coloneq| & \verb|\coloneqq| & \verb|\coloneq| \\
+    $\eqcolon$ &  2255 & \verb|\eqcolon|  &\verb|\eqqcolon| &  \verb|\eqcolon| & \verb|\eqqcolon| & \verb|\eqcolon| \\
+    $\colondash$ &  • & •  &\verb|\coloneq| & • &  \verb|\coloneq| & \verb|\colondash| \\
+    $\dashcolon$ &  2239 & \verb|\dashcolon|  &\verb|\eqcolon| &  • & \verb|\eqcolon| & \verb|\dashcolon| \\
+    $\Coloneq$ &  2A74 & \verb|\Coloneq|  & \verb|\Coloneqq| & \verb|\Coloneqq| & \verb|\Coloneqq| & \verb|\Coloneq| \\
+    $\Eqcolon$ &  • & •  &\verb|\Eqqcolon| &  \verb|\Eqqcolon| & \verb|\Eqqcolon| & \verb|\Eqcolon| \\
+    $\Colondash$ &  • & •  & \verb|\Coloneq| & \verb|\Coloneq| & \verb|\Coloneq| & \verb|\Colondash| \\
+    $\Dashcolon$ &  • & •  & \verb|\Eqcolon| & \verb|\Eqcolon| & \verb|\Eqcolon| & \verb|\Dashcolon| \\
     \bottomrule
   \end{tabular}
 \end{center}
 
 
-For users with existing documents using any of the symbols in the last four rows, the legacy {\tt newtx} commands are aliased to the new commands. Unless the commands \verb|\Coloneqq|, \verb|\Eqqcolon|, \verb|\Coloneq| and \verb|\Eqcolon| have already been defined, the effect is the same as 
+For users with existing documents using any of the symbols in the last four rows, the legacy {\tt newtx} commands are aliased to the new commands. Unless the commands \verb|\Coloneqq|, \verb|\Eqqcolon|, \verb|\Coloneq| and \verb|\Eqcolon| have already been defined, the effect is the same as
 \begin{verbatim}
 \let\Coloneqq\Coloneq
 \let\Eqqcolon\Eqcolon
@@ -1596,20 +1596,20 @@ The integrals used in previous versions have been discarded and replaced by an u
 \begin{center}
   \begin{tabular}{@{} llll @{}}
     \toprule
-     Small && Text, Display& \\ 
+     Small && Text, Display& \\
     \midrule
-$\smallint$  & \verb|$\smallint$|& $\int$, $\displaystyle{\int}$& \verb|$\int$|\\ 
-$\smalliint$  & \verb|$\smalliint$|& $\iint$, $\displaystyle{\iint}$&\verb|$\iint$|\\ 
-$\smalliiint$  & \verb|$\smalliiint$|& $\iiint$, $\displaystyle{\iiint}$& \verb|$\iiint$|\\ 
-$\smalliiiint$  & \verb|$\smalliiiint$|& $\iiiint$, $\displaystyle{\iiiint}$& \verb|$\iiiint$|\\ 
-$\smalloint$  & \verb|$\smalloint$|& $\oint$, $\displaystyle{\oint}$& \verb|$\oint$|\\ 
-$\smalloiint$  & \verb|$\smalloiint$|& $\oiint$, $\displaystyle{\oiint}$& \verb|$\oiint$|\\ 
-$\smalloiiint$  & \verb|$\smalloiiint$|& $\oiiint$, $\displaystyle{\oiiint}$& \verb|$\oiiint$|\\ 
-$\smallfint$  & \verb|$\smallfint$|& $\fint$, $\displaystyle{\fint}$& \verb|$\fint$|\\ 
-$\smallsqint$  & \verb|$\smallsqint$|& $\sqint$, $\displaystyle{\sqint}$& \verb|$\sqint$|\\ 
-$\smallsumint$  & \verb|$\smallsumint$|& $\sumint$, $\displaystyle{\sumint}$& \verb|$\sumint$|\\ 
-$\smallvarointclockwise$  & \verb|$\smallvarointclockwise$|& $\varointclockwise$, $\displaystyle{\varointclockwise}$& \verb|$\varointclockwise$|\\ 
-$\smallointctrclockwise$  & \verb|$\smallointctrclockwise$|& $\ointctrclockwise$, $\displaystyle{\ointctrclockwise}$& \verb|$\ointctrclockwise$|\\ 
+$\smallint$  & \verb|$\smallint$|& $\int$, $\displaystyle{\int}$& \verb|$\int$|\\
+$\smalliint$  & \verb|$\smalliint$|& $\iint$, $\displaystyle{\iint}$&\verb|$\iint$|\\
+$\smalliiint$  & \verb|$\smalliiint$|& $\iiint$, $\displaystyle{\iiint}$& \verb|$\iiint$|\\
+$\smalliiiint$  & \verb|$\smalliiiint$|& $\iiiint$, $\displaystyle{\iiiint}$& \verb|$\iiiint$|\\
+$\smalloint$  & \verb|$\smalloint$|& $\oint$, $\displaystyle{\oint}$& \verb|$\oint$|\\
+$\smalloiint$  & \verb|$\smalloiint$|& $\oiint$, $\displaystyle{\oiint}$& \verb|$\oiint$|\\
+$\smalloiiint$  & \verb|$\smalloiiint$|& $\oiiint$, $\displaystyle{\oiiint}$& \verb|$\oiiint$|\\
+$\smallfint$  & \verb|$\smallfint$|& $\fint$, $\displaystyle{\fint}$& \verb|$\fint$|\\
+$\smallsqint$  & \verb|$\smallsqint$|& $\sqint$, $\displaystyle{\sqint}$& \verb|$\sqint$|\\
+$\smallsumint$  & \verb|$\smallsumint$|& $\sumint$, $\displaystyle{\sumint}$& \verb|$\sumint$|\\
+$\smallvarointclockwise$  & \verb|$\smallvarointclockwise$|& $\varointclockwise$, $\displaystyle{\varointclockwise}$& \verb|$\varointclockwise$|\\
+$\smallointctrclockwise$  & \verb|$\smallointctrclockwise$|& $\ointctrclockwise$, $\displaystyle{\ointctrclockwise}$& \verb|$\ointctrclockwise$|\\
     \bottomrule
   \end{tabular}
 \end{center}
@@ -1665,18 +1665,18 @@ $\smallointctrclockwise$  & \verb|$\smallointctrclockwise$|& $\ointctrclockwise$
 \def\jj{\mkern-3mu j}
 
 \section{Appendix 2: Changes made in version 1.60}
-Versions of {\tt newtx}  dated from September, 2019 (1.60 for {\tt newtxmath} make some quite substantial changes, mostly to math mode. 
+Versions of {\tt newtx}  dated from September, 2019 (1.60 for {\tt newtxmath} make some quite substantial changes, mostly to math mode.
 \section{Goals}
-Spurred by work of Ross Moore to provide means of generating archivable pdf using {\tt pdflatex}, the main goal was to change {\tt newtx} and {\tt newpx} to meet the requirements for satisfying the {\tt PDF/A-1b} standards by using an appropriate preamble involving the {\tt pdfx} package and other unicode mapping files. Making these  changes  gave me the opportunity to organize the source files to make them more manageable in  future revisions. 
+Spurred by work of Ross Moore to provide means of generating archivable pdf using {\tt pdflatex}, the main goal was to change {\tt newtx} and {\tt newpx} to meet the requirements for satisfying the {\tt PDF/A-1b} standards by using an appropriate preamble involving the {\tt pdfx} package and other unicode mapping files. Making these  changes  gave me the opportunity to organize the source files to make them more manageable in  future revisions.
 
-A further goal whose time seemed ripe was to rework the  spacing of math letters, both Roman and Greek, so they behaved better in superscripts and subscripts. This did not turn out to be so easy. The problem is illustrated by math italic j. If you don't give it enough extra space on the left, it will likely collide with the D in rendering \verb|$D^j$|. On the other hand, if you do give it enough space on the left, it will look bad as a  subscript, appearing too far right. 
+A further goal whose time seemed ripe was to rework the  spacing of math letters, both Roman and Greek, so they behaved better in superscripts and subscripts. This did not turn out to be so easy. The problem is illustrated by math italic j. If you don't give it enough extra space on the left, it will likely collide with the D in rendering \verb|$D^j$|. On the other hand, if you do give it enough space on the left, it will look bad as a  subscript, appearing too far right.
 
 A final goal was to make better use of the remaining space in some of the math fonts by placing some math alphabets in them, avoiding perhaps a waste of those precious sixteen math families.
 \section{The important changes}
 The following changes were made to both {\tt newtx} and {\tt newpx}.
 \subsection{Archivability}
-Some of the individual font files from which the math fonts are built turned out to have some fairly minor structural issues. These have all been corrected. The more major issue was the lack of unicode mapping for all characters in the fonts. For the symbol and math extension fonts, this issue was largely solved by Ross Moore's {\tt glyphtounicode} files that are now accessible as part of TeXLive and MiKTeX. The main problem was the math alphabets like math italic, bold math italic, upright Greek and slanted Greek, all of which have now been assigned their own unicode points. For all of these, I constructed new fonts using unicode names for the glyphs, then made \textsf{fontinst} scripts that renamed those unicode values to the original simple names as used in the encoding files so that I could use my old encoding and adjustment files. This exercise has now been carried out for {\tt newtxmath}, {\tt newpxmath}, {\tt newtxmath/libertine}, {\tt newtxmath/cochineal}, {\tt newtxmath/stix2}, {\tt newtxmath/xcharter} and {\tt newtxmath/erewhon.} Each of these can now be considered to have an ``enhanced'' status that allows them to share all the new assets described below. 
- The other packages which may be specified as an option to {\tt newtxmath} (e.g., {\tt baskervaldx, baskervillef}) must be considered for the moment to be ``unenhanced'' and able to share only some of the new assets. In particular, only the enhanced items can generate archivable pdf. 
+Some of the individual font files from which the math fonts are built turned out to have some fairly minor structural issues. These have all been corrected. The more major issue was the lack of unicode mapping for all characters in the fonts. For the symbol and math extension fonts, this issue was largely solved by Ross Moore's {\tt glyphtounicode} files that are now accessible as part of TeXLive and MiKTeX. The main problem was the math alphabets like math italic, bold math italic, upright Greek and slanted Greek, all of which have now been assigned their own unicode points. For all of these, I constructed new fonts using unicode names for the glyphs, then made \textsf{fontinst} scripts that renamed those unicode values to the original simple names as used in the encoding files so that I could use my old encoding and adjustment files. This exercise has now been carried out for {\tt newtxmath}, {\tt newpxmath}, {\tt newtxmath/libertine}, {\tt newtxmath/cochineal}, {\tt newtxmath/stix2}, {\tt newtxmath/xcharter} and {\tt newtxmath/erewhon.} Each of these can now be considered to have an ``enhanced'' status that allows them to share all the new assets described below.
+ The other packages which may be specified as an option to {\tt newtxmath} (e.g., {\tt baskervaldx, baskervillef}) must be considered for the moment to be ``unenhanced'' and able to share only some of the new assets. In particular, only the enhanced items can generate archivable pdf.
 
 Also modified were the {\tt sups} fonts in {newtxtext}, where the main issue was unicode mapping. Superior numbers and some superior letters do have assigned unicode values, but in may cases a more creative approach was needed, and provided once again by Ross Moore. I rebuilt the superior font files using those unicode names, solving that particular problem.
 
@@ -1684,22 +1684,22 @@ Here is a sample  preamble showing the elements you will need to specify to gene
 
 
 \begin{verbatim}
-\documentclass[noamsfonts]{amsart} % save 2 math families 
+\documentclass[noamsfonts]{amsart} % save 2 math families
 %\pdfcompresslevel=0 %Set this only if are going to debug the pdf
 %\pdfgentounicode=1 %These to lines no longer needed--LaTeX does it.
-%\input glyphtounicode.tex 
+%\input glyphtounicode.tex
 \usepackage{pdfx} % v 1.6.4 or higher
-\InputIfFileExists{glyphtounicode-cmr.tex}{}{} 
+\InputIfFileExists{glyphtounicode-cmr.tex}{}{}
 \InputIfFileExists{glyphtounicode-ntx.tex}{}{}
 \usepackage{newtxtext} %T1 is default encoding
 \usepackage[scaled=0.95]{inconsolata}  % typewriter
-\usepackage[leqno]{amsmath} 
+\usepackage[leqno]{amsmath}
 \usepackage{amsthm}
 \usepackage[vvarbb]{newtxmath} % vvarbb gives STIX Bbb
-\end{verbatim} 
+\end{verbatim}
 
 
-\subsection{Glyph spacing changes} \textbf{(For enhanced packages only)}I reworked the math italics to improve the rendering of some  superscripts. This affects (a)  parentheses, brackets and braces to inhibit clashes; (b) glyphs like j, f, p, y, \verb|\rho|,  \verb|\beta| and  \verb|\mu| where a long tail could pose problems intersecting with other glyphs; (c) glyphs like such as D, Q and \verb|\Phi| that are round on the right, where interference is most likely to occur with a superscript. Increasing the left side-bearing of j, etc., helps with superscripts but creates an ugly gap when used as subscripts.  
+\subsection{Glyph spacing changes} \textbf{(For enhanced packages only)}I reworked the math italics to improve the rendering of some  superscripts. This affects (a)  parentheses, brackets and braces to inhibit clashes; (b) glyphs like j, f, p, y, \verb|\rho|,  \verb|\beta| and  \verb|\mu| where a long tail could pose problems intersecting with other glyphs; (c) glyphs like such as D, Q and \verb|\Phi| that are round on the right, where interference is most likely to occur with a superscript. Increasing the left side-bearing of j, etc., helps with superscripts but creates an ugly gap when used as subscripts.
 
 
  The {\tt subscriptcorrection} option to {\tt newtxmath} has been corrected and enhanced  so that it now offers a partial solution the subscript spacing problem. I regret that this option is incompatible with {\tt xy-pic}, both depending on making \verb|_| an active character. {\tt Newtxmath}  will detect if the {\tt xy} package is loaded and disable {\tt subscriptcorrection} if so. You would have to correct such issues by manually inserting a negative \verb|\mkern|. For example, you might put in your preamble something like
@@ -1741,7 +1741,7 @@ newtx-notosans-subs.tex
 \subsection{New glyphs added} \textbf{(For enhanced packages only)} Math family 1 {\tt (letters)} has been extended from 128 slots to 256, retaining the {\tt OML} encoding of the first 128. Most of additional slots have been allocated to a script font from the old STIX collection and an upright modification of that font.
 By default, \verb|$\mathscr{F}$| will produce $\mathscr{F}$.\\
 $\bullet$ option {\tt uprightscript} changes the output to {\usefont{OML}{ntxmi}{m}{it}\char201}.\\
-In both cases, there are full upper-case and lower-case and {\tt dotlessi}, {\tt dotlessj}. To insert the latter, you can write either \verb|$\mathscr{\imath}$| or \verb|$\imathscr$|, rendered as $\mathscr{\imath}$ in the slanted script case. 
+In both cases, there are full upper-case and lower-case and {\tt dotlessi}, {\tt dotlessj}. To insert the latter, you can write either \verb|$\mathscr{\imath}$| or \verb|$\imathscr$|, rendered as $\mathscr{\imath}$ in the slanted script case.
 
 There are in fact two additional macros, \verb|\mathslscr| (slanted script) and \verb|\mathuscr| (upright script) that may be used. By default, \verb|\mathscr| is \verb|\let| to \verb|\mathslscr|, but, under option {\tt uprightscript}, \verb|\mathscr| is \verb|\let| to \verb|\mathuscr|.
 
@@ -1756,9 +1756,9 @@ $\bullet$ Independence (in the probabilistic sense) can use \verb|\Perp|, $\Perp
 
 \subsection{Adaptive vector accent} The \LaTeX\ macro \verb|\overrightarrow| provides a right arrow with adaptive width, but not matching the vector head of {\tt newtxmath}. Likewise, the {\tt esvect} provides a similar service with a choice of vector heads, none of which match {\tt newtxmath}. I've added code to provide a matching adaptive vector accent and which uses the same macro name, \verb|\vv|, as {\tt esvect}.
 
-For a comparison of these vector accents, \verb|$\vec{XY} \vv{XY} \overrightarrow{XY}$| renders as\\ 
-$\vec{XY} \vv{XY} \overrightarrow{XY}$.\\ 
-$\bullet$ \verb|$\vv{AB}$|  renders as $\vv{AB}$.\\ 
+For a comparison of these vector accents, \verb|$\vec{XY} \vv{XY} \overrightarrow{XY}$| renders as\\
+$\vec{XY} \vv{XY} \overrightarrow{XY}$.\\
+$\bullet$ \verb|$\vv{AB}$|  renders as $\vv{AB}$.\\
 $\bullet$ \verb|$\vv*{AB}{x}$| renders as $\vv*{AB}{x}$. This provides better horizontal spacing of subscripts than \verb|$\vv{AB}_{x}$|, $\vv{AB}_{x}$.\\
 $\bullet$  You can also do \verb|$\vv*{AB}{\vv{CD}}$|, which  renders as $\vv*{AB}{\vv{CD}}$.\\
 $\bullet$ You can change the vertical space between the arrow and the accentee by means of the package option {\tt vecsep}, whose default value is {\tt .25ex}.
@@ -1768,7 +1768,7 @@ The \verb|\widebar| macro added to version 1.7 came to me via Murray Eisenberg. 
 \subsection{Miscellaneous Changes}
 \begin{itemize}
 \item
-The superior letters fonts in {\tt newtx} 
+The superior letters fonts in {\tt newtx}
 have been extended and all glyphs now have appropriate unicode mappings.
 \item
 The AMS fonts replacement {\tt ntxsym} corrects the former misplacement of \verb|\kbbb|, \verb|\daleth|, \verb|\circledR| and \verb|\circledS|.)
@@ -1788,9 +1788,9 @@ The AMS fonts replacement {\tt ntxsym} corrects the former misplacement of \verb
 %
 %\show\nustyle
 \subsection{The stacked fraction macro}
-Having collected a lot of data about the text fonts it supports, it seemed worthwhile  to construct in {\tt newtx} a macro that would work for most of those fonts: 
+Having collected a lot of data about the text fonts it supports, it seemed worthwhile  to construct in {\tt newtx} a macro that would work for most of those fonts:
 \verb|\textsfrac[1]{17}{32}| renders in {\tt newtxtext} as \textsfrac[1]{17}{32}
- and \verb|\textsfrac{9}{64}| as \textsfrac{9}{64}. Compare these with output from the diagonal fraction macro 
+ and \verb|\textsfrac{9}{64}| as \textsfrac{9}{64}. Compare these with output from the diagonal fraction macro
  \verb|\textfrac|: \textfrac[1]{17}{32}, \textfrac{9}{64}.  Note: \verb|\textsfrac| is not available unless you load via {\tt newtx.sty}.
 
 There are four options with which you may control the layout of the fractional part.

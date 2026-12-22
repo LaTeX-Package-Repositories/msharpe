@@ -2,7 +2,7 @@ This package, initially based on txfonts, provides many fixes and enhancements t
 
 Current version: 1.756 2025-01-09
 
-This material is subject to the LaTeX Project Public License. See http://www.ctan.org/license/lppl1.3
+This material is subject to the LaTeX Project Public License. See https://www.ctan.org/license/lppl1.3
 for the details of that license.
 
 Changes in version 1.756
@@ -17,18 +17,18 @@ Modified some entries in the \DeclareMathSizes tables, mainly so that 9pt scrips
 Changes in version 1.753
 Small changes to a metrics and/or side-bearings for math symbols
 -, +, \times, \div, <, >, \leq, \geq, =, \neq in order to match
-better. (Thanks, Henrik Schumacher.) 
+better. (Thanks, Henrik Schumacher.)
 
 Changes in version 1.752
 Small addition to newtxmath so that with option gelasio, the operator
 fd is changed to ot1mingelasio.fd, whose fonts have XCharter Greek upper case.
 
 Changes in version 1.751
-Reworked the scaling calculations in newtx.sty to repair the handling of the scaling of sans text. 
+Reworked the scaling calculations in newtx.sty to repair the handling of the scaling of sans text.
 
 Changes in version 1.75
-Added code to newtx.sty and newtxmath.sty to support gelasio small caps, additional 
-figures in pdflatex and math. (Best to use gelasiomath.sty as the interface as it adds 
+Added code to newtx.sty and newtxmath.sty to support gelasio small caps, additional
+figures in pdflatex and math. (Best to use gelasiomath.sty as the interface as it adds
 supporting code and calls newtx and thereby newtxmath in the proper order
 and with matching scales.)
 
@@ -45,7 +45,7 @@ behavior of math options alth, cochf. (Thanks to Máté Wierdl
 for catching this.)
 
 Changes in version 1.741
-Modified the definition of \mathsf from version 1.739 so that it 
+Modified the definition of \mathsf from version 1.739 so that it
 follows traditional behavior, producing upright Greek and Latin
 letters.
 
@@ -58,10 +58,10 @@ it acts as expected on uppercase Greek, both upright and slanted.
 the list of math options to pass from newtx.sty.
 4. Added alternate  versions of math glyphs h, hslash and hbar.
 The alternate forms have an outward pointing lower serif
-as opposed to the existing ingrown lower serif which makes the 
+as opposed to the existing ingrown lower serif which makes the
 hard to distinguish from math b. Option alth to newtxmath or
 newtx activates the alternate forms though of course, only when
-option ebgaramond to newtxmath (or newtx) is specified. 
+option ebgaramond to newtxmath (or newtx) is specified.
 (Thanks Máté Wierdl.)
 
 Changes in version 1.738
@@ -69,16 +69,16 @@ Changes in version 1.738
 2. Modified newtx.sty and newtxtext.sty to ensure that default effects of \mathsf and \mathtt are the same in both cases, and to ensure that in both, the prior loading of a sf or tt text font would result in those being used for \mathsf, \mathtt without any further interventions.
 
 Changes in version 1.737
-Moved all sups code from newtxtext.sty to superiors.sty, version 2, leaving a stub 
+Moved all sups code from newtxtext.sty to superiors.sty, version 2, leaving a stub
 in place to warn users of the associated newtxtext options about the changes.
 
 Changes in version 1.736
 A typo in newtxmath.sty made subscriptcorrection inoperative. Fixed.
 
 Changes in version 1.735
-1. Modified some option handling in newtxtext.sty and newtx.sty in order to clarify the 
+1. Modified some option handling in newtxtext.sty and newtx.sty in order to clarify the
 roles of no-math and otfmath. See the documentation for details.
-2. Changed the code surrounding loading of fontspec, with any such loading now conditional on fontspec not having been loaded by a prior package. This puts all responsibility 
+2. Changed the code surrounding loading of fontspec, with any such loading now conditional on fontspec not having been loaded by a prior package. This puts all responsibility
 for loading the options to fontspec on any prior package.`
 
 Changes in version 1.734
@@ -89,7 +89,7 @@ Changes in version 1.733
 Version 1.732 did not contain the most recent versions of the sty files. Corrected.
 
 Changes in version 1.732
-1. Introduced a sequence of curly braces to replace standard braces if you specify 
+1. Introduced a sequence of curly braces to replace standard braces if you specify
 the option curlybraces to newtxmath.
 2. Introduced three new math symbols: \laplace, \laplac and \dAlembertian. See the package  documentation for details.
 
@@ -99,7 +99,7 @@ Removed zplsups-Regular-ts1.tfm from the newtx package as it conflicted with a f
 Changes in version 1.73
 1. Corrected some misbehaviors of footnote markers. They should work now in all LaTeX engines. In Koma classes, there is not yet the flexibility to reshape and color the markers.
 2. Added new option propmathfigs to newtxmath, replacing tabular lining figure in math by proportional lining figures.
-3. Protected the \vv command in newtxmath.sty so that it may be used without issues in 
+3. Protected the \vv command in newtxmath.sty so that it may be used without issues in
 captions and such. (Thanks Michael Ratz.)
 
 Changes in version 1.727
@@ -171,13 +171,13 @@ Changes in version 1.701
 A missing \fi in newtxtext.sty in a branch I had apparently not test after a change caused a crash. Fixed.
 
 Changes in version 1.7
-1. Very substantial modifications to newtxtext, adding new options and 
+1. Very substantial modifications to newtxtext, adding new options and
 permitting use under all latex engines.
 2. Addition of a widebar macro to newtxmath.
 3. Added subscript figures.
-4. Added newtx.sty which should simplify preambles, especially when using a 
-unicode engine. Depending on the engine  and the options you pass, it can 
-load text from either legacy newtx text  or from TeXGyreTermesX Opentype and 
+4. Added newtx.sty which should simplify preambles, especially when using a
+unicode engine. Depending on the engine  and the options you pass, it can
+load text from either legacy newtx text  or from TeXGyreTermesX Opentype and
 math from legacy newtx math or your choice of a matching unicode math package.
 5. Much improved \textfrac macro, at least with unicode engines.
 
@@ -269,7 +269,7 @@ Modified newtxmath.sty, changing option minion to enhanced status, providing ano
 
 Changes in version 1.625
 1. Made some corrections to the subscript offsets in symbol fonts to provide better alignment of subscripts and superscripts.
-2. Reworked the dot positions for the five letters i, j, ij, iogonek and idotbelow, restoring the positions used in the original URW fonts and in commercial versions of Times, so that the top of the dot position aligns with the cap-height, allowing for curvature effects. (Thanks to Daniel Benjamin Miller for reporting this discrepancy.) 
+2. Reworked the dot positions for the five letters i, j, ij, iogonek and idotbelow, restoring the positions used in the original URW fonts and in commercial versions of Times, so that the top of the dot position aligns with the cap-height, allowing for curvature effects. (Thanks to Daniel Benjamin Miller for reporting this discrepancy.)
 3. Corrected a bug in newtxmath.sty handling of the choice between the three mathbb versions available and the resulting definition of \Bbbk. (Thanks again to Daniel Benjamin Miller who reported this error.)
 4. Added denominator figures in Regular weight only, and added a \textfrac macro that uses the superior and denominator figures to construct, e.g, seven eightieths using \textfrac{7}{80}. The denominator figures themselves are invoked by, e.g.,  \textin{345}.
 
@@ -301,7 +301,7 @@ Changes in version 1.61
 Corrected a bug in newtxmath.sty affecting users of a non-enhanced font who also used the option nosymbolsC.
 
 Changes in version 1.609
-Small corrections related to newtxmath/erewhon. 
+Small corrections related to newtxmath/erewhon.
 
 Changes in version 1.608
 1. Added support for utopia option to newtxmath with enhanced status.
@@ -310,7 +310,7 @@ Changes in version 1.608
 Changes in version 1.607
 1. Modified txmiaX.{pfb,tfm}, changing Delta, Sigma and epsilon1 (lunate epsilon symbol) so they would relate better to the bold, italic and bold italic versions.
 2. Reworked the sixteen tfm files ntx-*f-ot1.tfm, renaming them to replace "ot1" with "ot1r", and then regenerating the sixteen as virtual fonts based on the ot1r versions but with capital Greek taken from tx[b]miaX abd NewTX[B]MI. These now serve as the the ot1 font versions having capital Greeks in the first eleven slots.
-3. The slanted greek letters may now be specified as, e.g., \itGamma, as well as the existing \Gammit. 
+3. The slanted greek letters may now be specified as, e.g., \itGamma, as well as the existing \Gammit.
 (Thanks to Holger Gerhardt, who spotted the inconsistencies these modifications address.)
 
 Changes in version 1.606
@@ -339,31 +339,31 @@ Changes in version 1.601
 3. Added option ebgaramond to substitute ebgaramond Roman and Greek Letters for Times in math.
 
 Changes in version 1.60
-1. Reworked the math italics to improve the rendering of some subscripts and superscripts, where formerly, overlaps could occur with superscripts like j, f, p and y with base shapes, such as D, that are round on the right. Increasing the left side-bearing of j, etc, helps with superscripts but makes those letters leave a large gap when used as subscripts.  
+1. Reworked the math italics to improve the rendering of some subscripts and superscripts, where formerly, overlaps could occur with superscripts like j, f, p and y with base shapes, such as D, that are round on the right. Increasing the left side-bearing of j, etc, helps with superscripts but makes those letters leave a large gap when used as subscripts.
 2. Corrected and enhanced the subscriptcorrection option to newtxmath so that it now fixes the above problem. I regret that this option is incompatible with xy-pic, both depending on making _ an active character but with very different behaviors. Newtxmath will detect if xy is loaded and disable subscriptcorrection if so.
 3. Added new script alphabets to math italics by extending the encoding from oml to full 256 slots, so they can be used without wasting math families.
 4. Rearranged ntxmia and ntxsy. The user should not notice this, unless I have erred somewhere.
 5. Provided an adaptive vector accent which matches the normal vector accent but extends as needed over its accentee. I've followed the usage of the esvect package, but changed its implementation.
 6. Many small corrections to spacing and accent positioning.
-7. Revised the superior letters fonts so they have appropriate unicode values. 
+7. Revised the superior letters fonts so they have appropriate unicode values.
 8. As a result of these changes, documents generated using newpxmath and appropriate settings will validate PDF/A-1b. (Thanks to Ross Moore for providing the necessary files and details on this.) See the updated documentation to newtx for details.
 9. Corrected AMS replacement font ntxsym to fix \dalath, \mathbb{k}, \circledR and \circledS.
 
 Changes in version 1.554
 1. Removed some map lines from newtx.map that were duplicates of some in stickstootext.map.
-2. Fixed a number of problems that had crept into the libertime math italic alphabets, which were in some cases not operating as documented with option libaltvw. Now they do. 
+2. Fixed a number of problems that had crept into the libertime math italic alphabets, which were in some cases not operating as documented with option libaltvw. Now they do.
 
 Changes in version 1.553
-Fixed a missing parameter which was preventing handling of digits in \vvmathbb. 
+Fixed a missing parameter which was preventing handling of digits in \vvmathbb.
 
 Changes in version 1.552
 1. Fixed a bug in newtxmath.sty code that was in conflict with cleveref. (Thanks to Christian Clason.)
 2. More corrections re math comma.
- 
+
 
 Changes in version 1.551
 1. Corrected some spacing issues with math comma. (Thanks to Amnon Yekutieli.)
-2. Removed dependence on the etextools package, which seems to a conflict with biblatex  noted by Uwe Siart. A weaker but sufficient macro was substituted for \ifiscs from etextools. 
+2. Removed dependence on the etextools package, which seems to a conflict with biblatex  noted by Uwe Siart. A weaker but sufficient macro was substituted for \ifiscs from etextools.
 
 Changes in version 1.55
 1. Added new option stix2 to newtxmath, resulting in using Roman and Greek letters from STIX2 with symbols from newtxmath.
@@ -400,7 +400,7 @@ Changes in version 1.523
 Modified newtxtext.sty as in 1.522 to work as expected with scrextend.sty.
 
 Changes in version 1.522
-Modified newtxtext.sty so that footnotes work as expected with the KOMAScript classes. Formerly, multiple footnote markers were not separated correctly under the KOMA option 
+Modified newtxtext.sty so that footnotes work as expected with the KOMAScript classes. Formerly, multiple footnote markers were not separated correctly under the KOMA option
 footnotes=multiple.
 
 Changes in version 1.521
@@ -428,7 +428,7 @@ Changes in version 1.516
 Corrected an incompatibility with ntheorem package.
 
 Changes in version 1.515
-1. Corrected definitions of \checkmark, \maltese, \circledR. 
+1. Corrected definitions of \checkmark, \maltese, \circledR.
 2. Improved the spacing of theoremfont, changing \topsep to \medskipamount.
 
 Changes in version 1.514
@@ -460,7 +460,7 @@ Changes in version 1.5
 7. Changed heights of large delimiters to match those in common usage.
 
 Changes in version 1.466
-Corrected some kerning issues involving bracket, f and paren in regular, bold and theoremitalic. 
+Corrected some kerning issues involving bracket, f and paren in regular, bold and theoremitalic.
 
 Changes in version 1.4651
 Removed some afm and pfb files that were inadvertently included in version 1.465.
@@ -479,7 +479,7 @@ Changes in version 1.463
 Modified line 130 of newtxmath.sty in order to function as intended with XeLaTeX. (Thanks Jean-François Burnol.)
 
 Changes in version 1.462
-Changes to newtxmath.sty to handle mismatched choices of fonts in text and math operators/math italic. 
+Changes to newtxmath.sty to handle mismatched choices of fonts in text and math operators/math italic.
 
 Changes in version 1.461
 1. Removed second \newif\ntx@babel, which was causing misbehavior.
@@ -489,7 +489,7 @@ Changes in version 1.461
 Changes in version 1.46
 There are several changes to newtxmath, all related to its subscript rendering.
 (i) A new option, nonewtxmathopt, prevents the use of optical sizes for mathematical subscripts. This can in some cases improve the rendering in cases where spacing is problematic.
-(ii) Inspired by the subscriptcorrection option in mtpro2, a similar option is now available in newtxmath. It is designed for use only when Times math fonts are being used. 
+(ii) Inspired by the subscriptcorrection option in mtpro2, a similar option is now available in newtxmath. It is designed for use only when Times math fonts are being used.
 (iii) The optical sizes in newtxmath (Times) have been refined to work around some spacing issues.
 (iv) A new option, scalesubdrop, changes the fontdimens sigma_16 and sigma_17 by a multiplicative factor. E.g., scalesubdrop=1.4 will change the drop of the subscript to 40% more than its default value.
 
@@ -585,10 +585,10 @@ Changes in version 1.27
 Corrections of metric issues in bold math italic.
 
 Changes in version 1.26
-Added the options utopia, heuristica to load math italics from Utopia and oldstyle figures from Heuristica (an extension of Utopia) rather than Times. The Heuristica package must, of course, be installed and enabled. 
+Added the options utopia, heuristica to load math italics from Utopia and oldstyle figures from Heuristica (an extension of Utopia) rather than Times. The Heuristica package must, of course, be installed and enabled.
 
 Changes in version 1.25
-Added the options baskervaldx, Baskervaldx to load math italics from Baskervaldx rather than Times. The Baskervaldx package must, of course, be installed and enabled. 
+Added the options baskervaldx, Baskervaldx to load math italics from Baskervaldx rather than Times. The Baskervaldx package must, of course, be installed and enabled.
 
 Changes in version 1.241
 Changed mod in 1.24 to always use math accents from newtxtext to an option triggered by timesmathacc. The previous version was problematic in languages where accents might occur in operator names.
@@ -656,11 +656,11 @@ Changes in version 1.12:
 1. Changed newtxtext.sty so that Helvetica is scaled by .9 times newtx scale in all cases.
 
 Changes in version 1.11:
-1. Substantial further changes to math extension fonts to provide better size-matching. These changes are also required for use in newpxmath 1.01. 
+1. Substantial further changes to math extension fonts to provide better size-matching. These changes are also required for use in newpxmath 1.01.
 
 Changes in version 1.10:
 1. Modified the metrics for the comma in math mode in all flavors to correct spacing problems that were most obvious in subscripts.
-2. Changed upper-case Greeks to be mathord rather than mathalpha for consistency with later declarations. 
+2. Changed upper-case Greeks to be mathord rather than mathalpha for consistency with later declarations.
 3. Substantial changes to math extension fonts to improve behavior. Package amsmath.sty is now required, as its handling of extendable delimiters is much superior to the default (plain tex) macros.
 4. Changed name largesymbolsA in newtxmath.sty to largesymbolsTXA to avoid a conflict with the esint package.
 5. The file newtx.map has been changed to add two new entries. Be sure to run the appropriate version of updmap for your system after installation of the package.
@@ -685,7 +685,7 @@ Changes in version 1.05:
 A number of the changes here were due to valued feedback from Volodya Shavrukov.
 0. As of this version, it is required that you install libertine-type1, which serves as a replacement for libertine-legacy. Note too that the map file name has changed to newtx.map from ntx.map.
 1. Fixed some remaining references to libertine-legacy fonts so they point now to the included fonts.
-2. Added a new option largelibfigs to [libertine]{newtxmath}, changing the figures used in math mode from the default Libertine figures, which are about 8% shorter than Libertine's CapHeight, to Libertine .cap figures, which are exactly match Libertine CapHeight. (The .cap figures in semibold weight required for math bold were created to match the regular style.) 
+2. Added a new option largelibfigs to [libertine]{newtxmath}, changing the figures used in math mode from the default Libertine figures, which are about 8% shorter than Libertine's CapHeight, to Libertine .cap figures, which are exactly match Libertine CapHeight. (The .cap figures in semibold weight required for math bold were created to match the regular style.)
 3. The included fonts zxlr.pfb and zxlz.pfb (used only for math) were updated to include .cap figures.
 4. Additional metric changes in ntxmi, ntxmi1 and ntxmia.
 5. New OMS symbol virtual fonts tailored for used with the libertine option in newtxmath.
@@ -801,9 +801,9 @@ unzip newtx.tds
 initexmf --update-fndb
 initexmf --edit-config-file updmap
 
-The latter command should open updmap.cfg in your default editor, commonly Notepad. Add the line 
+The latter command should open updmap.cfg in your default editor, commonly Notepad. Add the line
 
-Map newtx.map 
+Map newtx.map
 
 to updmap.cfg, save and close. Then, in the command window, type
 
@@ -811,7 +811,7 @@ initexmf --mkmaps
 
 You can ignore error messages that may occur here. This should result in a properly enabled newtx.
 
-The underlying glyphs from txfonts are good, and I believe I've improved the metrics and the package substantially. 
+The underlying glyphs from txfonts are good, and I believe I've improved the metrics and the package substantially.
 
 Please send comments and bug reports or suggestions for improvement to
 

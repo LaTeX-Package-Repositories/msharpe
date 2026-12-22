@@ -9,7 +9,7 @@ The TeX font metrics, font definition files and other support files for Baskervi
 i.e., the other files in the archive baskervillef.zip, may be distributed and/or modified
 under the conditions of the LaTeX Project Public License, either version 1.3 of
 this license or (at your option) any later version.  The latest version of this
-license is in http://www.latex-project.org/lppl.txt and version 1.3 or later is
+license is in https://www.latex-project.org/lppl.txt and version 1.3 or later is
 part of all distributions of LaTeX version 2003/12/01 or later. Those files and
 LaTeX support file baskervillef.sty are
 
@@ -76,7 +76,7 @@ Changes in version 1.03
 Corrected an entry in the lnum tables that erroneously pointed six.oldstyle to five.prop. (Thanks Joost Ziff.)
 
 Changes in version 1.02
-1. Additional glyphs, mainly for symbols that, under LaTeX, will end up in the textcomp family. 
+1. Additional glyphs, mainly for symbols that, under LaTeX, will end up in the textcomp family.
 2. New macro replacing the \textcircled macro from textcomp.sty, and which works as expected---that is, \textcircled{S} draws a reduced small-cap S centered in a circle.
 
 Changes in version 1.01
@@ -87,7 +87,7 @@ Changes in version 1.00a
 1. File omlzbami was omitted inadvertently from version 1.00. Now included.
 2. A couple of minor fixes in math metrics.
 
-Please send comments and bug reports or suggestions for improvement by opening an issue at 
+Please send comments and bug reports or suggestions for improvement by opening an issue at
 
 https://github.com/LaTeX-Package-Repositories/msharpe/issues
 

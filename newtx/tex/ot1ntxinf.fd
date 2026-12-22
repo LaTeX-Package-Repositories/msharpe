@@ -10,7 +10,7 @@
 \DeclareFontShape{OT1}{ntxinf}{m}{it}{	%italic
      <-> \ntx@scaled ntxinf-Italic-ot1%
 }{}
-\DeclareFontShape{OT1}{ntxinf}{b}{n}{	%bold 
+\DeclareFontShape{OT1}{ntxinf}{b}{n}{	%bold
      <-> \ntx@scaled ntxinf-Bold-ot1%
 }{}
 \DeclareFontShape{OT1}{ntxinf}{b}{it}{   	%bold italic

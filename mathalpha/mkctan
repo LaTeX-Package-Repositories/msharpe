@@ -31,7 +31,7 @@ mathalpha/doc/mathalpha-doc.tex \
 mathalpha/map \
 mathalpha/tex \
 mathalpha/tfm \
-mathalpha/type1 
+mathalpha/type1
 
 mv mathalpha-ctan.zip mathalpha
 

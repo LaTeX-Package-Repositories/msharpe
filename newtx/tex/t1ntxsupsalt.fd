@@ -10,7 +10,7 @@
 \DeclareFontShape{T1}{ntxsupsalt}{m}{it}{	%italic
      <-> \ntxsups@scaled ntxsups-Italic-t1%
 }{}
-\DeclareFontShape{T1}{ntxsupsalt}{b}{n}{	%bold 
+\DeclareFontShape{T1}{ntxsupsalt}{b}{n}{	%bold
      <-> \ntxsups@scaled ntxsups-Bold-t1%
 }{}
 \DeclareFontShape{T1}{ntxsupsalt}{b}{it}{   	%bold italic

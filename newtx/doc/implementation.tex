@@ -1,5 +1,5 @@
 \documentclass[10pt]{amsart}
-\usepackage[margin=1in]{geometry} 
+\usepackage[margin=1in]{geometry}
 \usepackage[parfill]{parskip}
 %SetFonts
 % libertine text and newtxmath
@@ -37,13 +37,13 @@ so that {\tt rtxmi.pl} identifies slots only by octal codes, not names, and iden
 we force the slots in {\tt rtxmi} to be interpreted using the names in {\tt oml.etx} so that, at the end, we have no problems using {\tt oml} as the encoding for composite fonts built from {\tt rtxmi}.
 
 
-The original version of \textsf{txfonts} made use of whatever Times font was installed in \TeX\ Live, and as a non-free font, it was not available for modification. In this updated version, we use instead the alphabetic glyphs from  TeXGyreTermes or LinLibertine, each of which presents no licensing issues. This allows us to make optical sizes of the math italic and symbol fonts, with a  boost to the appearance and readability of subscripts, sub-subscripts and superscripts. (Unfortunately the STIX math italic letters are much heavier than Times, by nearly 15\% in stem thickness of uppercase letters, and do not make a good substitute.)  
+The original version of \textsf{txfonts} made use of whatever Times font was installed in \TeX\ Live, and as a non-free font, it was not available for modification. In this updated version, we use instead the alphabetic glyphs from  TeXGyreTermes or LinLibertine, each of which presents no licensing issues. This allows us to make optical sizes of the math italic and symbol fonts, with a  boost to the appearance and readability of subscripts, sub-subscripts and superscripts. (Unfortunately the STIX math italic letters are much heavier than Times, by nearly 15\% in stem thickness of uppercase letters, and do not make a good substitute.)
 \section{Making {\tt7pt} and {\tt5pt} versions}
 \begin{itemize}
 \item
 The strokes in 7{\tt pt} type are (mostly) relatively thicker than those in the 10{\tt pt} type;
 \item the side-bearings are a bit bigger in 7{\tt pt} type---about 30{\tt em} on the left and about 20{\tt em} on the right;
-\item the 7{\tt pt} glyphs are (relatively) wider than those in the 10{\tt pt} size. 
+\item the 7{\tt pt} glyphs are (relatively) wider than those in the 10{\tt pt} size.
 \end{itemize}
 What we seek is a way to transform 10{\tt pt} glyphs into 7{\tt pt} glyphs using some simple FontForge transformations. The following seems to work fairly well:
 \begin{itemize}
@@ -53,13 +53,13 @@ Open the {\tt.pfb} in FontForge---you need to have the {\tt.afm} or the {\tt.pfm
 \item press \textsf{OK}, which should thicken all non-horizontal stems in the font, but most likely cause some validation issues which must be dealt with before proceeding;
 \item select the menu item Element/Validate/Validate to check for problems---there may be many, and the simplest way to proceed is to right click on one of them and choose the contextual menu items at the bottom of the list, one by one;
 \item some glyphs may require manual adjustments to smaller stems to make them more uniform---the glyphs M, W, V needed help in my case;
-\item assuming your font validates, the next step is the menu item Element/Style/Change Glyph, and in this round we choose the second tab, named Horizontal, selecting \textsf{Uniform scaling...}, entering 107\%+0 for the Counter Size, then press \textsf{OK}; 
+\item assuming your font validates, the next step is the menu item Element/Style/Change Glyph, and in this round we choose the second tab, named Horizontal, selecting \textsf{Uniform scaling...}, entering 107\%+0 for the Counter Size, then press \textsf{OK};
 \item validate the transformed font, just as described above, and, after it validates, select the menu item \textsf{File/Generate Fonts} to export the result to a new pfb/afm combination, say {\tt xxx7}, from which you may generate a tfm using
 \begin{verbatim}
 afm2tfm xxx7 -O xxx7
 \end{verbatim}
 \end{itemize}
-Iterating the same sequence of operations starting from {\tt xxx7.sfd} will produce fonts and metric files suitable for 5{\tt pt}. 
+Iterating the same sequence of operations starting from {\tt xxx7.sfd} will produce fonts and metric files suitable for 5{\tt pt}.
 \section{Converting Libertine}
 Making Libertine text italic and Greek glyphs into math italic and Greek glyphs requires some preparation. In a number of cases, we want to substitute (virtually) Greek glyphs from Libertine into a math italic (or mia) font. As the Greek glyphs are not encoded, we proceed as follows:
 \begin{verbatim}
@@ -75,14 +75,14 @@ tftopl rfxlri-alt rfxlri-alt
 \end{verbatim}
 makes {\tt rfxlri-alt.pl}, from which \textsf{fontinst} may construct {\tt rfxlri-alt.mtx}. The other {\tt -alt} versions were constructed in a similar manner.
 
-There is a tfm in the \TeX Live distribution named {\tt fxlri-8r.tfm} which provides the {\tt fxlri} in {\tt 8r} encoding, which of course includes all the Roman letters. To get an equivalent for 7{\tt pt} and 5{\tt pt} requires us to open the original {\tt fxlri.{pfb,afm}} in FontForge and subject them to the two stages of thickening and extending described above. The result should be 
+There is a tfm in the \TeX Live distribution named {\tt fxlri-8r.tfm} which provides the {\tt fxlri} in {\tt 8r} encoding, which of course includes all the Roman letters. To get an equivalent for 7{\tt pt} and 5{\tt pt} requires us to open the original {\tt fxlri.{pfb,afm}} in FontForge and subject them to the two stages of thickening and extending described above. The result should be
 \begin{verbatim}
 fxlri-7letters.{pfb,afm}
 fxlri-5letters.{pfb,afm}
 fxlzi-7letters.{pfb,afm}
 fxlzi-5letters.{pfb,afm}
 \end{verbatim}
-from which we produce four corresponding tfm files using, eg, 
+from which we produce four corresponding tfm files using, eg,
 \begin{verbatim}
 afm2tfm fxlri-7letters
 \end{verbatim}
@@ -94,11 +94,11 @@ The same fonts are now used with a different encoding to tease out Greek letters
 \begin{verbatim}
 afm2tfm fxlri-7letters -T libertinealt.enc -v fxlri-7alt
 \end{verbatim}
-which produces {\tt fxlri-7alt.tfm} (must be referenced in the map file) and {\tt fxlri-7alt.vpl} which will be used only in the creation of the virtual font {\tt nxlmi7.{tfm,vf}} by \textsf{fontinst}. 
+which produces {\tt fxlri-7alt.tfm} (must be referenced in the map file) and {\tt fxlri-7alt.vpl} which will be used only in the creation of the virtual font {\tt nxlmi7.{tfm,vf}} by \textsf{fontinst}.
 \subsection{Making bold J and bold v}
 These glyphs are missing in \textsf{fxlzi.pfb}, the semibold Linux Libertine that matched bold TX better than bold Linux Libertine, which seems to be a quite different font, more like bold Palatino. So, we take the Jcircumflex glyph and remove the circumflex to make a J and take the v.alt glyph from \textsf{fxlri} and embolden it by 40{\tt em} to make a bold version of the math italic v. From this next font \textsf{fxlzi-jv.pfb} with just two glyphs, we make a tfm with
 \begin{verbatim}
-afm2tfm fxlzi-jv 
+afm2tfm fxlzi-jv
 \end{verbatim}
 which makes {\tt fxlzi-jv.tfm}, a reference to which we must add to a {\tt .map} file with
 \begin{verbatim}
@@ -108,11 +108,11 @@ assuming of course that in the course of making your font, you had given the int
 \begin{verbatim}
 afm2tfm fxlzi-jv
 \end{verbatim}
-and then, for each {\tt.tfm}, make a {\tt .pl} with 
+and then, for each {\tt.tfm}, make a {\tt .pl} with
 \begin{verbatim}
 tftopl fxlzi-jv fxlzi-jv
 \end{verbatim}
-and so on. 
+and so on.
 \section{Issues with math italic v and w}
 Linux Libertine contains a glyph named {\tt v.alt} that is distinct from Greek \verb|\nu|, and that glyph is used as the default math italic v. It is certainly problematic---it just doesn't fit in with other Libertine glyphs, though it is surely distinctive. The recent versions of \textsf{newtx} offer the option {\tt libaltvw} which provides substitute glyphs for math italic v and w (based on Linux Libertine \textsf{upsilon}, with some serious modifications) so that one has glyphs that appear to be in the same family, with v distinct from \verb|\nu|.
 
@@ -129,7 +129,7 @@ This list is current as of June 13, 2012. The following abbreviations are used i
 \begin{center}
   \begin{tabular}{@{} rlrrll @{}}
     \toprule
-    Size & Date &  &  & File &Remarks\\ 
+    Size & Date &  &  & File &Remarks\\
     \midrule
 706160&May&19&13:58&fxlri-5letters.pfb& EW${}^2$ applied to fxlri\\
 700152&May&19&13:58&fxlri-7letters.pfb& EW applied to fxlri\\
@@ -166,7 +166,7 @@ This list is current as of June 13, 2012. The following abbreviations are used i
 
   \begin{longtable}{@{} rlrrll @{}}
     \toprule
-    Size & Date &  &  & File & Remarks \\ 
+    Size & Date &  &  & File & Remarks \\
     \midrule
 1064&May&20&13:21&fxlri-5alt.tfm& from fxlri-5letters with libertinealt.enc\\
 2088&May&20&12:56&fxlri-5letters.tfm& from fxlri-5letters with 8r.enc\\
@@ -329,7 +329,7 @@ This list is current as of June 13, 2012. The following abbreviations are used i
 \begin{center}
   \begin{longtable}{@{} rlrrll @{}}
     \toprule
-    Size & Date &  &  & File & Remarks \\ 
+    Size & Date &  &  & File & Remarks \\
     \midrule
 2533&May&22&19:16&libertinealt.enc& special encoding for libertine alt and Greek\\
 1467&Apr&30&17:30&ly1ntxr.fd& font definitions for LY1 encoded newtx text\\
@@ -381,7 +381,7 @@ rntxmi5.afm     rntxmi5.tfm         afm2tfm rntxmi5 rntxmi5
 rtxmi.{pfb,afm} rtxmi.sfd           Open pfb+afm in FF
 rtxmi.sfd       rtxmi-2.sfd         EW
 rtxmi-2.sfd     rtxmi7.{pfb,afm}    Generated from FF
-rtxmi7.afm      rtxmi7.tfm          
+rtxmi7.afm      rtxmi7.tfm
 \end{verbatim}
 
 \end{document}  

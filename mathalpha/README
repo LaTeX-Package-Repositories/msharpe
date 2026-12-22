@@ -1,8 +1,8 @@
-License: 
+License:
   This work may be distributed and/or modified under the
   conditions of the LaTeX Project Public License, either
-  version 1.3c of this license or (at your option) any 
-  later version: <http://www.latex-project.org/lppl.txt>
+  version 1.3c of this license or (at your option) any
+  later version: <https://www.latex-project.org/lppl.txt>
 
   Copyright (c) 2012---2025 Michael Sharpe
   Copyright (c) 2026        Michael Sharpe, Clea F Rees, LaTeX Project,
@@ -11,12 +11,12 @@ The MATHALPHA (*AKA MATHALFA) package
 
 As of version 1.12, the name of the package mathalfa was changed to mathalpha. (When I made the first version over 10 years ago, 8.3 filenames were still preferred in a few older systems, leading to what might appear as an unfortunate error in English spelling.) This should make no difference in its usage---though the name is changed, it works the same under both names. On CTAN, though the package will be set up as mathalpha, an alias will find it under the name mathalfa. The documentation name has been changed to mathalpha-doc.{tex,pdf} so some changes in texdoc data and the like will be necessary.
 
-This package provides a standard means of setting math alphabets 
+This package provides a standard means of setting math alphabets
 associated with the macros \mathcal, \mathbb, \mathfrak and \mathscr
-and, where available, their bold counterparts \mathbcal (now \mathbfcal), 
-\mathbbb (now \mathbfbb), \mathbfrak (now \mathbffrak)and \mathbscr (now \mathbfscr.) 
-It mostly bypasses the usual fd and sty files used to load these 
-alphabets in order to allow each to be scaled independently and 
+and, where available, their bold counterparts \mathbcal (now \mathbfcal),
+\mathbbb (now \mathbfbb), \mathbfrak (now \mathbffrak)and \mathbscr (now \mathbfscr.)
+It mostly bypasses the usual fd and sty files used to load these
+alphabets in order to allow each to be scaled independently and
 without silently quantizing the sizes.
 
 Current version: 1.150 2026-11-24
@@ -30,9 +30,9 @@ Version 1.143 fixes a problem where mathalpha would erase a prior choice of Blac
 
 Version 1.142 corrects for missing \fi in a number of \mathfrak definitions due, I think, to an erroneous mass copy and paste in 1.14.
 
-Version 1.14 marks a rather major revision, incorporating a number of suggestions from Frank Mittelbach. 
+Version 1.14 marks a rather major revision, incorporating a number of suggestions from Frank Mittelbach.
 (a) A number of alphabets have been added, including bboldx (an extension of bbold Blackboard Bold) and several from the STIX and STIX2 fonts.
-(b) Most of the original mathalpha internal worked by setting up the alphabets as Math Alphabets rather than as Symbol Fonts, thus limiting the coverage to the Roman alphabet and the digits, but being simpler and more "sixteen math families" friendly. The current mathalpha adds an option to select which setup to use, but this of course is not possible for a particular font unless the support files have been set up appropriately. This is worth doing only for fonts that are sufficiently rich in characters lying outside the range of ordinary alphanumerics---dotlessi, dotlessj, Greek letters and other math symbols, for example. This is a work that will remain in progress for some time. 
+(b) Most of the original mathalpha internal worked by setting up the alphabets as Math Alphabets rather than as Symbol Fonts, thus limiting the coverage to the Roman alphabet and the digits, but being simpler and more "sixteen math families" friendly. The current mathalpha adds an option to select which setup to use, but this of course is not possible for a particular font unless the support files have been set up appropriately. This is worth doing only for fonts that are sufficiently rich in characters lying outside the range of ordinary alphanumerics---dotlessi, dotlessj, Greek letters and other math symbols, for example. This is a work that will remain in progress for some time.
 (c) There are new options to choose alphabets only from the bold versions, potentially freeing up a math family.
 (d) I changed the name of the macro of bold version of the math alphabets to be close to those used in unicode math, changing from \mathbcal to \mathbfcal, \mathbscr to \mathbfscrb, \mathbfrak to \mathbffrak and\mathbbb to \mathbfbb. In most cases, I \let the old version to the new ones in order to not disrupt old work.
 

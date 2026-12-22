@@ -41,7 +41,7 @@
 		  }{}
 	   \fi
 	\else % original v, w
-	   \iftx@altnu 
+	   \iftx@altnu
 		  \DeclareFontShape{OML}{nxlmi}{m}{it}{
 		   <-6.3> \ntxmath@scaled nxlmi025
 		   <6.3-8.6> \ntxmath@scaled nxlmi027
@@ -65,7 +65,7 @@
 			<6.3-8.6> \ntxmath@scaled nxlbmi07
 			<8.6-> \ntxmath@scaled nxlbmi0
 		  }{}
-	   \fi   
+	   \fi
 	\fi
 \else % math italic y from txfonts
 	\iftx@libaltvw % new v, w
@@ -95,7 +95,7 @@
 		  }{}
 	   \fi
 	\else % original v, w
-	   \iftx@altnu 
+	   \iftx@altnu
 		  \DeclareFontShape{OML}{nxlmi}{m}{it}{
 		   <-6.3> \ntxmath@scaled nxlmi25
 		   <6.3-8.6> \ntxmath@scaled nxlmi27
@@ -119,7 +119,7 @@
 			<6.3-8.6> \ntxmath@scaled nxlbmi7
 			<8.6-> \ntxmath@scaled nxlbmi
 		  }{}
-	   \fi   
+	   \fi
 	\fi
 \fi
 \DeclareFontShape{OML}{nxlmi}{m}{sl}{<->ssub * nxlmi/m/it}{}
